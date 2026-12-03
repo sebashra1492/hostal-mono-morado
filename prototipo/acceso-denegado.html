@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso denegado — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Prototipo en escala de grises</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación principal">
+        <a href="inicio.html">Inicio</a>
+        <a href="login.html">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Acceso denegado</span>
+    </nav>
+
+    <div class="tarjeta">
+      <h1 class="titulo">Acceso denegado</h1>
+      <p class="subtitulo">No tienes permisos para ver esta pantalla.</p>
+
+      <div class="aviso aviso-error">
+        <p class="aviso-titulo">Esta función es solo para administradores.</p>
+        <p>Si necesitas realizar esta operación, pide apoyo a la administración del hostal.</p>
+      </div>
+
+      <div class="acciones">
+        <a class="boton" href="login.html">Iniciar sesión con otro usuario</a>
+        <a class="boton boton-secundario" href="inicio.html">Volver al inicio</a>
+      </div>
+    </div>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">RF-40:</span> el sistema bloquea las funciones administrativas a los usuarios sin rol de administrador.</p>
+      <p>Pantallas que pueden llevar aquí: <a href="checkin.html">detalle de reserva</a> y <a href="admin.html">panel del administrador</a>.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

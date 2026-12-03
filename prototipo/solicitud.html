@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitudes — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Área del cliente</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación del cliente">
+        <a href="inicio.html">Inicio</a>
+        <a href="panel-cliente.html">Mis reservas</a>
+        <a href="reserva.html">Reservar</a>
+        <a href="solicitud.html" aria-current="page">Solicitudes</a>
+        <a href="login.html">Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="panel-cliente.html">Mis reservas</a>
+      <span aria-hidden="true">/</span>
+      <span>Solicitudes</span>
+    </nav>
+
+    <h1 class="titulo">Solicitudes de extensión y consumos</h1>
+    <p class="subtitulo">Envía tus solicitudes y revisa su estado. Recepción las aprueba.</p>
+
+    <div class="rejilla-2">
+      <section class="tarjeta" aria-labelledby="titulo-extension">
+        <h2 id="titulo-extension">Extender la estadía</h2>
+        <form class="formulario" action="solicitud.html" method="get">
+          <div class="campo">
+            <label for="reserva-extension">Reserva</label>
+            <select id="reserva-extension" name="reserva-extension">
+              <option value="HMM-2041" selected>HMM-2041 · hasta el 15 nov 2026</option>
+              <option value="HMM-2100">HMM-2100 · hasta el 22 nov 2026</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="nueva-salida">Nueva fecha de salida</label>
+            <input id="nueva-salida" name="nueva-salida" type="date" value="2026-11-17" required>
+          </div>
+          <div class="acciones">
+            <button class="boton" type="submit">Solicitar extensión</button>
+          </div>
+        </form>
+
+        <div class="aviso aviso-exito">
+          <p class="aviso-titulo">Hay disponibilidad hasta el 17 de noviembre.</p>
+          <p>La extensión queda pendiente de aprobación en recepción.</p>
+        </div>
+
+        <div class="aviso aviso-error">
+          <p class="aviso-titulo">No hay disponibilidad para las fechas solicitadas.</p>
+          <p>Fechas alternativas: 18 – 20 de noviembre.</p>
+        </div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-consumo">
+        <h2 id="titulo-consumo">Pedir un consumo</h2>
+        <form class="formulario" action="solicitud.html" method="get">
+          <div class="campo">
+            <label for="producto">Producto</label>
+            <select id="producto" name="producto">
+              <option value="agua">Agua · $2.500</option>
+              <option value="cerveza">Cerveza · $6.000</option>
+              <option value="desayuno">Desayuno · $12.000</option>
+              <option value="snack">Snack · $4.000</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="cantidad">Cantidad</label>
+            <input id="cantidad" name="cantidad" type="number" min="1" max="10" value="1" required>
+          </div>
+          <div class="acciones">
+            <button class="boton" type="submit">Solicitar consumo</button>
+          </div>
+        </form>
+
+        <div class="aviso aviso-info">
+          <p><span class="aviso-titulo">Al aprobarse, el monto se suma a tu cuenta.</span> Puedes pagarlo en recepción o al hacer check-out.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Mis solicitudes</h2>
+      <a href="panel-cliente.html">Volver a mis reservas</a>
+    </div>
+
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <caption>Solicitudes pendientes y recientes</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Detalle</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Monto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>13 nov 2026</td>
+            <td>Consumo</td>
+            <td>Agua x2</td>
+            <td><span class="insignia insignia-clara">Pendiente</span></td>
+            <td>$5.000</td>
+          </tr>
+          <tr>
+            <td>14 nov 2026</td>
+            <td>Extensión</td>
+            <td>Nueva salida: 17 nov 2026</td>
+            <td><span class="insignia insignia-oscura">Aprobada</span></td>
+            <td>$240.000</td>
+          </tr>
+          <tr>
+            <td>15 nov 2026</td>
+            <td>Consumo</td>
+            <td>Desayuno x1</td>
+            <td><span class="insignia insignia-borde">Rechazada</span></td>
+            <td>$12.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

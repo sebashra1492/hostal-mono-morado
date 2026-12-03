@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Administración</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación de administración">
+        <a href="admin.html">Panel</a>
+        <a href="tarifas.html">Tarifas</a>
+        <a href="inventario.html" aria-current="page">Inventario</a>
+        <a href="reportes.html">Reportes</a>
+        <a href="recepcion.html">Recepción</a>
+        <a href="login.html">Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="admin.html">Administración</a>
+      <span aria-hidden="true">/</span>
+      <span>Inventario</span>
+    </nav>
+
+    <h1 class="titulo">Inventario</h1>
+    <p class="subtitulo">Productos, stock disponible y alertas de reposición.</p>
+
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <caption>Productos registrados</caption>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Producto</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Disponible</th>
+            <th scope="col">Mínimo</th>
+            <th scope="col">Costo</th>
+            <th scope="col">Venta</th>
+            <th scope="col">Proveedor</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">P-001</td>
+            <td>Agua</td>
+            <td>Bebidas</td>
+            <td>2</td>
+            <td>6</td>
+            <td>$1.000</td>
+            <td>$2.500</td>
+            <td>Distribuidora Andina</td>
+            <td><span class="insignia insignia-borde">Stock bajo</span></td>
+          </tr>
+          <tr>
+            <td class="mono">P-002</td>
+            <td>Cerveza</td>
+            <td>Bebidas</td>
+            <td>4</td>
+            <td>6</td>
+            <td>$2.800</td>
+            <td>$6.000</td>
+            <td>Distribuidora Andina</td>
+            <td><span class="insignia insignia-borde">Stock bajo</span></td>
+          </tr>
+          <tr>
+            <td class="mono">P-003</td>
+            <td>Snack</td>
+            <td>Alimentos</td>
+            <td>1</td>
+            <td>5</td>
+            <td>$2.000</td>
+            <td>$5.000</td>
+            <td>Comercial Sur</td>
+            <td><span class="insignia insignia-borde">Stock bajo</span></td>
+          </tr>
+          <tr>
+            <td class="mono">P-004</td>
+            <td>Café</td>
+            <td>Bebidas</td>
+            <td>20</td>
+            <td>10</td>
+            <td>$800</td>
+            <td>$3.000</td>
+            <td>Comercial Sur</td>
+            <td><span class="insignia">Disponible</span></td>
+          </tr>
+          <tr>
+            <td class="mono">P-005</td>
+            <td>Desayuno</td>
+            <td>Alimentos</td>
+            <td>15</td>
+            <td>8</td>
+            <td>$6.000</td>
+            <td>$12.000</td>
+            <td>Cocina interna</td>
+            <td><span class="insignia">Disponible</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">Alerta automática:</span> cuando un producto queda en o por debajo de su stock mínimo, aparece resaltado y se notifica al administrador.</p>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Agregar o editar producto</h2>
+    </div>
+
+    <section class="tarjeta" aria-labelledby="titulo-producto">
+      <h2 id="titulo-producto">Datos del producto</h2>
+      <form class="formulario" action="inventario.html" method="get">
+        <div class="rejilla">
+          <div class="campo">
+            <label for="nombre-producto">Nombre</label>
+            <input id="nombre-producto" name="nombre-producto" type="text" placeholder="Agua" required>
+          </div>
+          <div class="campo">
+            <label for="categoria-producto">Categoría</label>
+            <select id="categoria-producto" name="categoria-producto" required>
+              <option value="bebidas">Bebidas</option>
+              <option value="alimentos">Alimentos</option>
+              <option value="aseo">Aseo</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="cantidad-producto">Cantidad disponible</label>
+            <input id="cantidad-producto" name="cantidad-producto" type="number" min="0" value="12" required>
+          </div>
+          <div class="campo">
+            <label for="minimo-producto">Stock mínimo</label>
+            <input id="minimo-producto" name="minimo-producto" type="number" min="0" value="6" required>
+          </div>
+          <div class="campo">
+            <label for="costo-producto">Precio de costo</label>
+            <input id="costo-producto" name="costo-producto" type="number" min="0" step="100" value="1000" required>
+          </div>
+          <div class="campo">
+            <label for="venta-producto">Precio de venta</label>
+            <input id="venta-producto" name="venta-producto" type="number" min="0" step="100" value="2500" required>
+          </div>
+          <div class="campo">
+            <label for="proveedor-producto">Proveedor</label>
+            <input id="proveedor-producto" name="proveedor-producto" type="text" placeholder="Distribuidora Andina">
+          </div>
+        </div>
+        <div class="acciones">
+          <button class="boton" type="submit">Guardar producto</button>
+          <a class="boton boton-secundario" href="admin.html">Cancelar</a>
+        </div>
+      </form>
+    </section>
+
+    <div class="aviso aviso-exito">
+      <p class="aviso-titulo">Producto guardado.</p>
+      <p>Los cambios ya se reflejan en recepción.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

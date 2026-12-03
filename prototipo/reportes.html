@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ventas y reportes — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Administración</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación de administración">
+        <a href="admin.html">Panel</a>
+        <a href="tarifas.html">Tarifas</a>
+        <a href="inventario.html">Inventario</a>
+        <a href="reportes.html" aria-current="page">Reportes</a>
+        <a href="recepcion.html">Recepción</a>
+        <a href="login.html">Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="admin.html">Administración</a>
+      <span aria-hidden="true">/</span>
+      <span>Ventas y reportes</span>
+    </nav>
+
+    <h1 class="titulo">Ventas y reportes</h1>
+    <p class="subtitulo">Historial de ventas y reporte de migración.</p>
+
+    <section class="tarjeta" aria-labelledby="titulo-filtros">
+      <h2 id="titulo-filtros">Filtrar ventas</h2>
+      <form class="formulario" action="reportes.html" method="get">
+        <div class="rejilla">
+          <div class="campo">
+            <label for="desde">Desde</label>
+            <input id="desde" name="desde" type="date" value="2026-11-01">
+          </div>
+          <div class="campo">
+            <label for="hasta">Hasta</label>
+            <input id="hasta" name="hasta" type="date" value="2026-11-08">
+          </div>
+          <div class="campo">
+            <label for="tipo-venta">Tipo</label>
+            <select id="tipo-venta" name="tipo-venta">
+              <option value="todas">Todas</option>
+              <option value="alojamiento">Alojamiento</option>
+              <option value="consumos">Consumos</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="producto-venta">Producto</label>
+            <select id="producto-venta" name="producto-venta">
+              <option value="">Todos</option>
+              <option value="agua">Agua</option>
+              <option value="cerveza">Cerveza</option>
+              <option value="desayuno">Desayuno</option>
+            </select>
+          </div>
+        </div>
+        <div class="acciones">
+          <button class="boton boton-secundario" type="submit">Aplicar filtros</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="rejilla">
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Total ventas</p>
+        <p class="metrica">$4.820.000</p>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Alojamiento</p>
+        <p class="metrica">$3.960.000</p>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Consumos</p>
+        <p class="metrica">$860.000</p>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Ticket promedio</p>
+        <p class="metrica">$172.000</p>
+      </div>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Detalle de ventas</h2>
+      <div class="acciones">
+        <a class="boton boton-secundario" href="reportes.html">Exportar</a>
+        <a class="boton boton-secundario" href="reportes.html">Imprimir</a>
+      </div>
+    </div>
+
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <caption>Ventas del 1 al 8 de noviembre de 2026</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Concepto</th>
+            <th scope="col">Huésped</th>
+            <th scope="col">Método</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Monto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>08 nov 2026</td>
+            <td>Alojamiento · HMM-2038</td>
+            <td>Lukas Meyer</td>
+            <td>Tarjeta</td>
+            <td>Alojamiento</td>
+            <td>$135.000</td>
+          </tr>
+          <tr>
+            <td>08 nov 2026</td>
+            <td>Consumos · HMM-2035</td>
+            <td>Sofía Ramírez</td>
+            <td>Efectivo</td>
+            <td>Consumos</td>
+            <td>$28.000</td>
+          </tr>
+          <tr>
+            <td>07 nov 2026</td>
+            <td>Alojamiento · HMM-2035</td>
+            <td>Sofía Ramírez</td>
+            <td>Transferencia</td>
+            <td>Alojamiento</td>
+            <td>$90.000</td>
+          </tr>
+          <tr>
+            <td>06 nov 2026</td>
+            <td>Consumos · HMM-2031</td>
+            <td>Nina Petrova</td>
+            <td>Tarjeta</td>
+            <td>Consumos</td>
+            <td>$42.000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5">Total del periodo</td>
+            <td>$295.000</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Reporte de migración</h2>
+      <a class="boton" href="reportes.html">Generar reporte</a>
+    </div>
+
+    <div class="rejilla-2">
+      <section class="tarjeta" aria-labelledby="titulo-resumen-migracion">
+        <h2 id="titulo-resumen-migracion">Resumen consolidado</h2>
+        <dl class="pila-pequena">
+          <div class="linea-dato">
+            <dt>Ocupación promedio</dt>
+            <dd>70%</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Huéspedes atendidos</dt>
+            <dd>38</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Reservas del periodo</dt>
+            <dd>24</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Consumos registrados</dt>
+            <dd>112</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Ventas totales</dt>
+            <dd>$4.820.000</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-formato">
+        <h2 id="titulo-formato">Formato del reporte</h2>
+        <form class="formulario" action="reportes.html" method="get">
+          <div class="campo">
+            <label for="formato">Formato de salida</label>
+            <select id="formato" name="formato">
+              <option value="pantalla">Ver en pantalla</option>
+              <option value="csv">Archivo CSV</option>
+              <option value="pdf">Documento PDF</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="periodo">Periodo</label>
+            <select id="periodo" name="periodo">
+              <option value="mes">Mes actual</option>
+              <option value="trimestre">Último trimestre</option>
+              <option value="ano">Año 2026</option>
+            </select>
+          </div>
+          <div class="acciones">
+            <button class="boton" type="submit">Exportar reporte</button>
+            <a class="boton boton-secundario" href="admin.html">Volver al panel</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

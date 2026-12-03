@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nueva reserva — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Recepción</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación de recepción">
+        <a href="recepcion.html">Panel</a>
+        <a href="nueva-reserva.html" aria-current="page">Nueva reserva</a>
+        <a href="checkin.html">Check-in / out</a>
+        <a href="cuenta.html">Cuentas</a>
+        <a href="login.html">Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="recepcion.html">Recepción</a>
+      <span aria-hidden="true">/</span>
+      <span>Nueva reserva</span>
+    </nav>
+
+    <h1 class="titulo">Nueva reserva</h1>
+    <p class="subtitulo">Registra una reserva presencial o telefónica y asigna el cupo.</p>
+
+    <section class="tarjeta" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Datos de la reserva</h2>
+      <form class="formulario" action="recepcion.html" method="get">
+        <fieldset>
+          <legend>Huésped</legend>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="nombre-huesped">Nombre completo</label>
+              <input id="nombre-huesped" name="nombre-huesped" type="text" placeholder="Lukas Meyer" required>
+            </div>
+            <div class="campo">
+              <label for="documento-huesped">Documento</label>
+              <input id="documento-huesped" name="documento-huesped" type="text" placeholder="X1234567" required>
+            </div>
+            <div class="campo">
+              <label for="telefono-huesped">Teléfono</label>
+              <input id="telefono-huesped" name="telefono-huesped" type="tel" placeholder="+49 170 1234567">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Estadía y asignación</legend>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="entrada-nueva">Fecha de entrada</label>
+              <input id="entrada-nueva" name="entrada-nueva" type="date" value="2026-11-08" required>
+            </div>
+            <div class="campo">
+              <label for="salida-nueva">Fecha de salida</label>
+              <input id="salida-nueva" name="salida-nueva" type="date" value="2026-11-11" required>
+            </div>
+            <div class="campo">
+              <label for="huespedes-nueva">Número de huéspedes</label>
+              <input id="huespedes-nueva" name="huespedes-nueva" type="number" min="1" max="4" value="1" required>
+            </div>
+            <div class="campo">
+              <label for="canal-origen">Canal de origen</label>
+              <select id="canal-origen" name="canal-origen">
+                <option value="mostrador">Mostrador</option>
+                <option value="telefono">Teléfono</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="web">Web</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="cupo">Habitación o cama disponible</label>
+              <select id="cupo" name="cupo" required>
+                <option value="">Selecciona un cupo</option>
+                <option value="privada-2">Privada doble 2 · $120.000</option>
+                <option value="privada-1">Privada doble 1 · $120.000</option>
+                <option value="individual-5">Privada individual 5 · $90.000</option>
+                <option value="cama-3">Dormitorio · cama 3 · $45.000</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Cobro</legend>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="total-nueva">Total</label>
+              <input id="total-nueva" name="total-nueva" type="number" min="0" step="1000" value="360000" required>
+            </div>
+            <div class="campo">
+              <label for="deposito-nueva">Depósito recibido</label>
+              <input id="deposito-nueva" name="deposito-nueva" type="number" min="0" step="1000" value="90000">
+            </div>
+            <div class="campo">
+              <label for="metodo-nueva">Método de pago</label>
+              <select id="metodo-nueva" name="metodo-nueva">
+                <option value="tarjeta">Tarjeta</option>
+                <option value="efectivo">Efectivo</option>
+                <option value="transferencia">Transferencia</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="referencia-nueva">Referencia</label>
+              <input id="referencia-nueva" name="referencia-nueva" type="text" placeholder="TRX-2026-00841">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="acciones">
+          <button class="boton" type="submit">Crear reserva</button>
+          <a class="boton boton-secundario" href="recepcion.html">Cancelar</a>
+        </div>
+      </form>
+    </section>
+
+    <div class="encabezado-seccion">
+      <h2>Disponibilidad del 8 al 11 de noviembre</h2>
+    </div>
+
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <caption>Cupos y cantidades</caption>
+        <thead>
+          <tr>
+            <th scope="col">Alojamiento</th>
+            <th scope="col">Total</th>
+            <th scope="col">Ocupadas</th>
+            <th scope="col">Disponibles</th>
+            <th scope="col">Precio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Privada doble 2</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>$120.000</td>
+          </tr>
+          <tr>
+            <td>Privada doble 1</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>$120.000</td>
+          </tr>
+          <tr>
+            <td>Privada individual 5</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>$90.000</td>
+          </tr>
+          <tr>
+            <td>Dormitorio · camas</td>
+            <td>6</td>
+            <td>5</td>
+            <td>1</td>
+            <td>$45.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">Asignación simultánea:</span> si dos recepcionistas eligen el mismo cupo, solo se guarda una reserva y la otra recibe un aviso de cupo no disponible.</p>
+    </div>
+
+    <div class="aviso aviso-error">
+      <p class="aviso-titulo">Esa habitación ya no está disponible.</p>
+      <p>Selecciona otro cupo de la lista actualizada.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

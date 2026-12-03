@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuenta del huésped — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Recepción</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación de recepción">
+        <a href="recepcion.html">Panel</a>
+        <a href="nueva-reserva.html">Nueva reserva</a>
+        <a href="checkin.html">Check-in / out</a>
+        <a href="cuenta.html" aria-current="page">Cuentas</a>
+        <a href="login.html">Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="recepcion.html">Recepción</a>
+      <span aria-hidden="true">/</span>
+      <a href="checkin.html">Reserva HMM-2041</a>
+      <span aria-hidden="true">/</span>
+      <span>Cuenta</span>
+    </nav>
+
+    <h1 class="titulo">Cuenta de Ana Torres</h1>
+    <p class="subtitulo">Reserva HMM-2041 · Habitación privada doble 2 · 12 – 15 nov 2026.</p>
+
+    <div class="rejilla">
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Consumos</p>
+        <p class="metrica">$28.000</p>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Pagos recibidos</p>
+        <p class="metrica">$0</p>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Saldo pendiente</p>
+        <p class="metrica">$28.000</p>
+        <p class="metrica-nota">Además del alojamiento</p>
+      </div>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Consumos</h2>
+    </div>
+
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <caption>Consumos registrados</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Producto</th>
+            <th scope="col">Cantidad</th>
+            <th scope="col">Precio unitario</th>
+            <th scope="col">Subtotal</th>
+            <th scope="col">Registrado por</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>12 nov 2026</td>
+            <td>Agua</td>
+            <td>2</td>
+            <td>$2.500</td>
+            <td>$5.000</td>
+            <td>Carlos Ruiz</td>
+          </tr>
+          <tr>
+            <td>13 nov 2026</td>
+            <td>Cerveza</td>
+            <td>3</td>
+            <td>$6.000</td>
+            <td>$18.000</td>
+            <td>Carlos Ruiz</td>
+          </tr>
+          <tr>
+            <td>14 nov 2026</td>
+            <td>Snack</td>
+            <td>1</td>
+            <td>$5.000</td>
+            <td>$5.000</td>
+            <td>Laura Gómez</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">Total consumos</td>
+            <td colspan="2">$28.000</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Pagos</h2>
+    </div>
+
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <caption>Pagos registrados</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Método</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Referencia</th>
+            <th scope="col">Monto</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>10 nov 2026</td>
+            <td>Tarjeta</td>
+            <td>Débito</td>
+            <td class="mono">TRX-2026-00841</td>
+            <td>$90.000</td>
+            <td><span class="insignia insignia-oscura">Aprobado</span></td>
+          </tr>
+          <tr>
+            <td colspan="6" class="texto-tenue">Aún no hay pagos de consumos registrados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rejilla-2">
+      <section class="tarjeta" aria-labelledby="titulo-consumo">
+        <h2 id="titulo-consumo">Registrar consumo</h2>
+        <form class="formulario" action="cuenta.html" method="get">
+          <div class="campo">
+            <label for="producto-consumo">Producto</label>
+            <select id="producto-consumo" name="producto-consumo">
+              <option value="agua">Agua · $2.500 · stock 8</option>
+              <option value="cerveza">Cerveza · $6.000 · stock 4</option>
+              <option value="snack">Snack · $5.000 · stock 1</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="cantidad-consumo">Cantidad</label>
+            <input id="cantidad-consumo" name="cantidad-consumo" type="number" min="1" max="10" value="1" required>
+          </div>
+          <div class="acciones">
+            <button class="boton" type="submit">Registrar consumo</button>
+          </div>
+        </form>
+        <div class="aviso aviso-error">
+          <p class="aviso-titulo">Stock insuficiente.</p>
+          <p>Disponible: 1 unidad de Snack. Ajusta la cantidad o repón el inventario.</p>
+        </div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-pago">
+        <h2 id="titulo-pago">Registrar pago</h2>
+        <form class="formulario" action="cuenta.html" method="get">
+          <div class="rejilla">
+            <div class="campo">
+              <label for="metodo-pago">Método</label>
+              <select id="metodo-pago" name="metodo-pago">
+                <option value="tarjeta">Tarjeta</option>
+                <option value="efectivo">Efectivo</option>
+                <option value="transferencia">Transferencia</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="tipo-pago">Tipo</label>
+              <select id="tipo-pago" name="tipo-pago">
+                <option value="debito">Débito</option>
+                <option value="credito">Crédito</option>
+                <option value="transferencia">Transferencia</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="referencia-pago">Referencia</label>
+              <input id="referencia-pago" name="referencia-pago" type="text" placeholder="TRX-2026-00999">
+            </div>
+            <div class="campo">
+              <label for="monto-pago">Monto</label>
+              <input id="monto-pago" name="monto-pago" type="number" min="0" step="1000" value="28000" required>
+            </div>
+          </div>
+          <div class="acciones">
+            <button class="boton" type="submit">Registrar pago</button>
+            <a class="boton boton-secundario" href="checkin.html">Volver a la reserva</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

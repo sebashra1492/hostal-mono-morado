@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disponibilidad — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Prototipo en escala de grises</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación principal">
+        <a href="inicio.html">Inicio</a>
+        <a href="resultados.html" aria-current="page">Disponibilidad</a>
+        <a href="registro.html">Registrarse</a>
+        <a href="login.html">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Disponibilidad</span>
+    </nav>
+
+    <h1 class="titulo">Disponibilidad del 12 al 15 de noviembre de 2026</h1>
+    <p class="subtitulo">2 huéspedes · 3 noches · Precios por noche en pesos.</p>
+
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <caption>Habitaciones y camas disponibles</caption>
+        <thead>
+          <tr>
+            <th scope="col">Alojamiento</th>
+            <th scope="col">Capacidad</th>
+            <th scope="col">Disponibles</th>
+            <th scope="col">Precio por noche</th>
+            <th scope="col">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dormitorio compartido · cama 3</td>
+            <td>1 persona</td>
+            <td>3 camas</td>
+            <td>$45.000</td>
+            <td><a class="boton boton-pequeno" href="reserva.html">Reservar</a></td>
+          </tr>
+          <tr>
+            <td>Habitación privada doble 2</td>
+            <td>2 personas</td>
+            <td>1 habitación</td>
+            <td>$120.000</td>
+            <td><a class="boton boton-pequeno" href="reserva.html">Reservar</a></td>
+          </tr>
+          <tr>
+            <td>Habitación privada individual 5</td>
+            <td>1 persona</td>
+            <td>2 habitaciones</td>
+            <td>$90.000</td>
+            <td><a class="boton boton-pequeno" href="reserva.html">Reservar</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">Para reservar debes iniciar sesión.</span> Si aún no tienes cuenta, <a href="registro.html">regístrate aquí</a>.</p>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Ejemplo: sin disponibilidad</h2>
+    </div>
+
+    <div class="aviso aviso-error">
+      <p class="aviso-titulo">No hay disponibilidad para las fechas seleccionadas.</p>
+      <p>Prueba con otras fechas o elige otro tipo de alojamiento.</p>
+      <div class="acciones">
+        <a class="boton boton-secundario" href="inicio.html">Probar otras fechas</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de recepción — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Recepción</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación de recepción">
+        <a href="recepcion.html" aria-current="page">Panel</a>
+        <a href="nueva-reserva.html">Nueva reserva</a>
+        <a href="checkin.html">Check-in / out</a>
+        <a href="cuenta.html">Cuentas</a>
+        <a href="login.html">Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Recepción</span>
+    </nav>
+
+    <h1 class="titulo">Panel de recepción</h1>
+    <p class="subtitulo">Reservas, llegadas y salidas del día. Hoy es 8 de noviembre de 2026.</p>
+
+    <div class="rejilla">
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Llegadas hoy</p>
+        <p class="metrica">4</p>
+        <p class="metrica-nota">2 pendientes de check-in</p>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Salidas hoy</p>
+        <p class="metrica">2</p>
+        <p class="metrica-nota">1 con saldo pendiente</p>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Ocupación</p>
+        <p class="metrica">7 / 10</p>
+        <div class="barra" role="img" aria-label="Ocupación del 70 por ciento">
+          <div class="barra-valor ancho-70"></div>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Cuentas pendientes</p>
+        <p class="metrica">3</p>
+        <p class="metrica-nota">Total por cobrar: $128.000</p>
+      </div>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Reservas</h2>
+      <a class="boton" href="nueva-reserva.html">Nueva reserva</a>
+    </div>
+
+    <section class="tarjeta" aria-labelledby="titulo-filtros">
+      <h2 id="titulo-filtros">Filtrar reservas</h2>
+      <form class="formulario" action="recepcion.html" method="get">
+        <div class="rejilla">
+          <div class="campo">
+            <label for="fecha-filtro">Fecha</label>
+            <input id="fecha-filtro" name="fecha-filtro" type="date" value="2026-11-08">
+          </div>
+          <div class="campo">
+            <label for="estado-filtro">Estado</label>
+            <select id="estado-filtro" name="estado-filtro">
+              <option value="">Todos</option>
+              <option value="registro">Registro previo</option>
+              <option value="reservada" selected>Reservada</option>
+              <option value="checkin">Check-in</option>
+              <option value="checkout">Check-out</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="buscar">Buscar huésped</label>
+            <input id="buscar" name="buscar" type="search" placeholder="Nombre, documento o código">
+          </div>
+        </div>
+        <div class="acciones">
+          <button class="boton boton-secundario" type="submit">Aplicar filtros</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <caption>Reservas activas</caption>
+        <thead>
+          <tr>
+            <th scope="col">Código</th>
+            <th scope="col">Huésped</th>
+            <th scope="col">Alojamiento</th>
+            <th scope="col">Entrada</th>
+            <th scope="col">Salida</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Pago</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">HMM-2041</td>
+            <td>Ana Torres</td>
+            <td>Privada doble 2</td>
+            <td>12 nov</td>
+            <td>15 nov</td>
+            <td><span class="insignia insignia-oscura">Reservada</span></td>
+            <td>$90.000 anticipo</td>
+            <td>
+              <a class="boton boton-pequeno boton-secundario" href="checkin.html">Detalle</a>
+              <a class="boton boton-pequeno boton-secundario" href="cuenta.html">Cuenta</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="mono">HMM-2038</td>
+            <td>Lukas Meyer</td>
+            <td>Dormitorio · cama 1</td>
+            <td>08 nov</td>
+            <td>11 nov</td>
+            <td><span class="insignia insignia-oscura">Check-in</span></td>
+            <td>$135.000 pagado</td>
+            <td>
+              <a class="boton boton-pequeno boton-secundario" href="checkin.html">Detalle</a>
+              <a class="boton boton-pequeno boton-secundario" href="cuenta.html">Cuenta</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="mono">HMM-2035</td>
+            <td>Sofía Ramírez</td>
+            <td>Privada individual 5</td>
+            <td>07 nov</td>
+            <td>08 nov</td>
+            <td><span class="insignia insignia-clara">Check-out</span></td>
+            <td>$45.000 pendiente</td>
+            <td>
+              <a class="boton boton-pequeno boton-secundario" href="checkin.html">Detalle</a>
+              <a class="boton boton-pequeno boton-secundario" href="cuenta.html">Cuenta</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="mono">HMM-2029</td>
+            <td>Marc Dupont</td>
+            <td>Privada doble 3</td>
+            <td>05 nov</td>
+            <td>09 nov</td>
+            <td><span class="insignia insignia-borde">Cancelada</span></td>
+            <td>$0</td>
+            <td><a class="boton boton-pequeno boton-secundario" href="checkin.html">Detalle</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">Cancelación por no-show:</span> al cancelar una reserva, la habitación o cama se libera automáticamente.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

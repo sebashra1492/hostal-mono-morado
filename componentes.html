@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de componentes — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="componentes.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Catálogo de componentes</span>
+      </a>
+      <nav class="nav-rol" aria-label="Secciones del catálogo">
+        <a href="#tipografia">Tipografía</a>
+        <a href="#estructura">Estructura</a>
+        <a href="#seccion-contenido">Contenido</a>
+        <a href="#formularios">Formularios</a>
+        <a href="#datos">Datos</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#patrones">Patrones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="plantilla.html">Plantilla</a>
+      <span aria-hidden="true">/</span>
+      <span>Componentes</span>
+    </nav>
+
+    <h1 class="titulo">Catálogo de componentes</h1>
+    <p class="subtitulo">Referencia visual de las clases y los estados definidos en <span class="mono">styles.css</span>.</p>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">Página de referencia, no una pantalla del sistema.</span> Sirve para revisar componentes antes de armar las pantallas reales.</p>
+    </div>
+
+    <!-- ========== Tipografía ========== -->
+    <section id="tipografia" class="pila">
+      <div class="encabezado-seccion">
+        <h2>Tipografía y enlaces</h2>
+      </div>
+
+      <article class="tarjeta">
+        <h3>Título y subtítulo</h3>
+        <p class="texto-tenue">Clases: <span class="mono">.titulo</span> · <span class="mono">.subtitulo</span></p>
+        <h2 class="titulo">Título de ejemplo</h2>
+        <p class="subtitulo">Subtítulo de ejemplo con la descripción breve de la pantalla.</p>
+        <p>Texto normal con <a href="#">un enlace de ejemplo</a> y una palabra en <span class="negrita">negrita</span>.</p>
+      </article>
+
+      <article class="tarjeta">
+        <h3>Enlace de salto</h3>
+        <p class="texto-tenue">Clase: <span class="mono">.salto-contenido</span></p>
+        <p>Es el primer elemento del documento. Permanece oculto hasta que se presiona <span class="mono">Tab</span>; aparece en la esquina superior izquierda con el fondo morado.</p>
+      </article>
+    </section>
+
+    <!-- ========== Estructura ========== -->
+    <section id="estructura" class="pila">
+      <div class="encabezado-seccion">
+        <h2>Estructura</h2>
+      </div>
+
+      <article class="tarjeta">
+        <h3>Marca y cabecera</h3>
+        <p class="texto-tenue">Clases: <span class="mono">.cabecera</span> · <span class="mono">.cabecera-fila</span> · <span class="mono">.marca</span> · <span class="mono">.marca-sub</span></p>
+        <a class="marca" href="#">
+          Hostal Mono Morado
+          <span class="marca-sub">Ejemplo de marca</span>
+        </a>
+      </article>
+
+      <article class="tarjeta">
+        <h3>Navegación por rol</h3>
+        <p class="texto-tenue">Clase: <span class="mono">.nav-rol</span> · Estado activo con <span class="mono">aria-current="page"</span></p>
+        <nav class="nav-rol" aria-label="Ejemplo de navegación">
+          <a href="#">Inicio</a>
+          <a href="#" aria-current="page">Reservas</a>
+          <a href="#">Inventario</a>
+          <a href="#">Reportes</a>
+        </nav>
+      </article>
+
+      <article class="tarjeta">
+        <h3>Migas</h3>
+        <p class="texto-tenue">Clase: <span class="mono">.migas</span></p>
+        <nav class="migas" aria-label="Ejemplo de migas">
+          <a href="#">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <a href="#">Reservas</a>
+          <span aria-hidden="true">/</span>
+          <span>Detalle</span>
+        </nav>
+      </article>
+
+      <article class="tarjeta">
+        <h3>Pie</h3>
+        <p class="texto-tenue">Clase: <span class="mono">.pie</span></p>
+        <footer class="pie">
+          <div class="contenedor">
+            <p>Hostal Mono Morado · Ejemplo de pie de página.</p>
+          </div>
+        </footer>
+      </article>
+    </section>
+
+    <!-- ========== Contenido ========== -->
+    <section id="seccion-contenido" class="pila">
+      <div class="encabezado-seccion">
+        <h2>Contenido</h2>
+      </div>
+
+      <div>
+        <h3>Tarjeta y rejilla</h3>
+        <p class="texto-tenue">Clases: <span class="mono">.tarjeta</span> · <span class="mono">.rejilla</span></p>
+        <div class="rejilla">
+          <article class="tarjeta">
+            <h3>Tarjeta de ejemplo</h3>
+            <p class="texto-tenue">Contenedor con borde, fondo y sombra.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Otra tarjeta</h3>
+            <p class="texto-tenue">Se adapta al ancho disponible.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Tercera tarjeta</h3>
+            <p class="texto-tenue">En celular se apilan automáticamente.</p>
+          </article>
+        </div>
+      </div>
+
+      <div>
+        <h3>Rejilla de dos columnas</h3>
+        <p class="texto-tenue">Clase: <span class="mono">.rejilla-2</span></p>
+        <div class="rejilla-2">
+          <article class="tarjeta">
+            <h3>Columna uno</h3>
+            <p class="texto-tenue">Contenido de ejemplo.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Columna dos</h3>
+            <p class="texto-tenue">Contenido de ejemplo.</p>
+          </article>
+        </div>
+      </div>
+
+      <div>
+        <h3>Métrica</h3>
+        <p class="texto-tenue">Clases: <span class="mono">.metrica-etiqueta</span> · <span class="mono">.metrica</span> · <span class="mono">.metrica-nota</span></p>
+        <div class="rejilla">
+          <div class="tarjeta">
+            <p class="metrica-etiqueta">Ocupación</p>
+            <p class="metrica">70%</p>
+            <p class="metrica-nota">7 de 10 cupos</p>
+          </div>
+          <div class="tarjeta">
+            <p class="metrica-etiqueta">Reservas activas</p>
+            <p class="metrica">12</p>
+            <p class="metrica-nota">4 llegan esta semana</p>
+          </div>
+          <div class="tarjeta">
+            <p class="metrica-etiqueta">Saldo pendiente</p>
+            <p class="metrica">$128.000</p>
+            <p class="metrica-nota">3 cuentas por cobrar</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3>Encabezado de sección</h3>
+        <p class="texto-tenue">Clase: <span class="mono">.encabezado-seccion</span></p>
+        <div class="tarjeta">
+          <div class="encabezado-seccion">
+            <h3>Reservas del día</h3>
+            <a href="#">Ver todas</a>
+          </div>
+          <p class="texto-tenue">Título con acción secundaria alineada a la derecha.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3>Lista de datos</h3>
+        <p class="texto-tenue">Clases: <span class="mono">.pila-pequena</span> · <span class="mono">.linea-dato</span></p>
+        <div class="tarjeta">
+          <dl class="pila-pequena">
+            <div class="linea-dato">
+              <dt>Huésped</dt>
+              <dd>Ana Torres</dd>
+            </div>
+            <div class="linea-dato">
+              <dt>Habitación</dt>
+              <dd>Privada doble 2</dd>
+            </div>
+            <div class="linea-dato">
+              <dt>Total</dt>
+              <dd>$360.000</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div>
+        <h3>Barra de ocupación</h3>
+        <p class="texto-tenue">Clases: <span class="mono">.barra</span> · <span class="mono">.barra-valor</span> · <span class="mono">.ancho-70</span></p>
+        <div class="tarjeta">
+          <div class="barra" role="img" aria-label="Ocupación del 70 por ciento">
+            <div class="barra-valor ancho-70"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Formularios ========== -->
+    <section id="formularios" class="pila">
+      <div class="encabezado-seccion">
+        <h2>Formularios</h2>
+      </div>
+
+      <article class="tarjeta">
+        <h3>Formulario y campos</h3>
+        <p class="texto-tenue">Clases: <span class="mono">.formulario</span> · <span class="mono">.campo</span> · <span class="mono">.campo-ayuda</span> · <span class="mono">.campo-error</span> · <span class="mono">.mensaje-error</span></p>
+
+        <form class="formulario" action="#" method="get">
+          <fieldset>
+            <legend>Grupo de campos</legend>
+
+            <div class="rejilla">
+              <div class="campo">
+                <label for="f-nombre">Nombre completo</label>
+                <input id="f-nombre" name="f-nombre" type="text" placeholder="Ana Torres">
+                <p class="campo-ayuda">Campo normal con texto de ayuda.</p>
+              </div>
+
+              <div class="campo">
+                <label for="f-correo">Correo electrónico (obligatorio)</label>
+                <input id="f-correo" name="f-correo" type="email" placeholder="ana@correo.com" required>
+              </div>
+
+              <div class="campo">
+                <label for="f-tipo">Tipo de documento</label>
+                <select id="f-tipo" name="f-tipo">
+                  <option value="">Selecciona una opción</option>
+                  <option value="pasaporte">Pasaporte</option>
+                  <option value="dni">Documento nacional</option>
+                </select>
+              </div>
+
+              <div class="campo">
+                <label for="f-codigo">Código de reserva (solo lectura)</label>
+                <input id="f-codigo" name="f-codigo" type="text" value="HMM-2041" readonly>
+              </div>
+
+              <div class="campo">
+                <label for="f-correo-error">Correo con error</label>
+                <input id="f-correo-error" name="f-correo-error" type="email" class="campo-error" value="ana@correo" aria-invalid="true" aria-describedby="f-correo-error-mensaje">
+                <p class="mensaje-error" id="f-correo-error-mensaje">El correo no tiene un formato válido.</p>
+              </div>
+
+              <div class="campo">
+                <label for="f-notas">Notas</label>
+                <textarea id="f-notas" name="f-notas" rows="3" placeholder="Observaciones de la reserva"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="acciones">
+            <button class="boton" type="submit">Acción principal</button>
+            <a class="boton boton-secundario" href="#">Acción secundaria</a>
+          </div>
+        </form>
+      </article>
+
+      <article class="tarjeta">
+        <h3>Botones y estados</h3>
+        <p class="texto-tenue">Clases: <span class="mono">.boton</span> · <span class="mono">.boton-secundario</span> · <span class="mono">.boton-peligro</span> · <span class="mono">.boton-bloque</span> · <span class="mono">.boton-pequeno</span></p>
+        <div class="acciones">
+          <button class="boton" type="button">Principal</button>
+          <button class="boton boton-secundario" type="button">Secundario</button>
+          <button class="boton boton-peligro" type="button">Peligro</button>
+          <button class="boton boton-pequeno" type="button">Pequeño</button>
+          <button class="boton" type="button" disabled>Deshabilitado</button>
+        </div>
+        <div class="acciones">
+          <button class="boton boton-bloque" type="button">Botón de bloque</button>
+        </div>
+        <p class="campo-ayuda">Los estados hover y focus se activan al pasar el cursor o navegar con Tab.</p>
+      </article>
+    </section>
+
+    <!-- ========== Datos ========== -->
+    <section id="datos" class="pila">
+      <div class="encabezado-seccion">
+        <h2>Datos</h2>
+      </div>
+
+      <div>
+        <h3>Tabla</h3>
+        <p class="texto-tenue">Clases: <span class="mono">.tabla-scroll</span> · <span class="mono">.tabla</span> · <span class="mono">.fila-alerta</span></p>
+        <div class="tabla-scroll">
+          <table class="tabla">
+            <caption>Reservas de ejemplo</caption>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Huésped</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">HMM-2041</td>
+                <td>Ana Torres</td>
+                <td><span class="insignia insignia-oscura">Reservada</span></td>
+                <td>$360.000</td>
+              </tr>
+              <tr class="fila-alerta">
+                <td class="mono">HMM-2038</td>
+                <td>Lukas Meyer</td>
+                <td><span class="insignia insignia-borde">Stock bajo</span></td>
+                <td>$135.000</td>
+              </tr>
+              <tr>
+                <td class="mono">HMM-2035</td>
+                <td>Sofía Ramírez</td>
+                <td><span class="insignia insignia-clara">Pendiente</span></td>
+                <td>$45.000</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Total del periodo</td>
+                <td>$540.000</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3>Insignias</h3>
+        <p class="texto-tenue">Clases: <span class="mono">.insignia</span> · <span class="mono">.insignia-oscura</span> · <span class="mono">.insignia-clara</span> · <span class="mono">.insignia-borde</span></p>
+        <div class="acciones">
+          <span class="insignia">Base</span>
+          <span class="insignia insignia-oscura">Activa</span>
+          <span class="insignia insignia-clara">Pendiente</span>
+          <span class="insignia insignia-borde">Alerta</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Feedback ========== -->
+    <section id="feedback" class="pila">
+      <div class="encabezado-seccion">
+        <h2>Feedback</h2>
+      </div>
+
+      <div class="aviso aviso-info">
+        <p class="aviso-titulo">Información</p>
+        <p>Mensaje con la variante <span class="mono">.aviso-info</span>.</p>
+      </div>
+
+      <div class="aviso aviso-exito">
+        <p class="aviso-titulo">Operación exitosa</p>
+        <p>Mensaje con la variante <span class="mono">.aviso-exito</span>.</p>
+      </div>
+
+      <div class="aviso aviso-error">
+        <p class="aviso-titulo">Error de validación</p>
+        <p>Mensaje con la variante <span class="mono">.aviso-error</span>.</p>
+      </div>
+    </section>
+
+    <!-- ========== Patrones únicos ========== -->
+    <section id="patrones" class="pila">
+      <div class="encabezado-seccion">
+        <h2>Patrones de una sola pantalla</h2>
+      </div>
+
+      <div class="rejilla-2">
+        <article class="tarjeta">
+          <h3>Marcador de imagen</h3>
+          <p class="texto-tenue">Clase: <span class="mono">.marcador</span></p>
+          <div class="marcador" role="img" aria-label="Espacio reservado para una imagen">Espacio para imagen</div>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Lista limpia</h3>
+          <p class="texto-tenue">Clase: <span class="mono">.lista-limpia</span></p>
+          <ul class="lista-limpia">
+            <li><a href="#">Primer elemento</a></li>
+            <li><a href="#">Segundo elemento</a></li>
+            <li><a href="#">Tercer elemento</a></li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="tarjeta">
+        <h3>Línea de tiempo de estados</h3>
+        <p class="texto-tenue">Clases: <span class="mono">.timeline</span> · <span class="mono">.activo</span></p>
+        <ol class="timeline">
+          <li>Registro previo</li>
+          <li class="activo">Reservada</li>
+          <li>Check-in</li>
+          <li>Check-out</li>
+        </ol>
+      </article>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Catálogo de componentes · HTML5 y CSS3.</p>
+    </div>
+  </footer>
+</body>
+</html>

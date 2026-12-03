@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Prototipo en escala de grises</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación principal">
+        <a href="inicio.html">Inicio</a>
+        <a href="resultados.html">Disponibilidad</a>
+        <a href="registro.html">Registrarse</a>
+        <a href="login.html" aria-current="page">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Iniciar sesión</span>
+    </nav>
+
+    <h1 class="titulo">Iniciar sesión</h1>
+    <p class="subtitulo">Ingresa con el correo y la contraseña de tu cuenta.</p>
+
+    <div class="rejilla-2">
+      <section class="tarjeta" aria-labelledby="titulo-acceso">
+        <h2 id="titulo-acceso">Datos de acceso</h2>
+        <form class="formulario" action="panel-cliente.html" method="get">
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" placeholder="ana@correo.com" required>
+          </div>
+          <div class="campo">
+            <label for="contrasena">Contraseña</label>
+            <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="acciones">
+            <button class="boton boton-bloque" type="submit">Ingresar</button>
+          </div>
+        </form>
+        <p class="campo-ayuda">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-demostracion">
+        <h2 id="titulo-demostracion">Accesos de demostración</h2>
+        <p class="texto-tenue">En el prototipo puedes entrar directamente a cada rol.</p>
+        <ul class="lista-limpia">
+          <li><a class="boton boton-secundario boton-bloque" href="panel-cliente.html">Entrar como cliente</a></li>
+          <li><a class="boton boton-secundario boton-bloque" href="recepcion.html">Entrar como recepción</a></li>
+          <li><a class="boton boton-secundario boton-bloque" href="admin.html">Entrar como administrador</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="aviso aviso-error">
+      <p class="aviso-titulo">Correo o contraseña incorrectos.</p>
+      <p>Verifica tus datos e inténtalo de nuevo.</p>
+    </div>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">Nota de seguridad:</span> el sistema no indica cuál de los dos datos es incorrecto.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

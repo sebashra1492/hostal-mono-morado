@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Prototipo en escala de grises</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación principal">
+        <a href="inicio.html" aria-current="page">Inicio</a>
+        <a href="resultados.html">Disponibilidad</a>
+        <a href="registro.html">Registrarse</a>
+        <a href="login.html">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <span>Inicio</span>
+    </nav>
+
+    <h1 class="titulo">Bienvenido al Hostal Mono Morado</h1>
+    <p class="subtitulo">Consulta disponibilidad y reserva tu estadía desde el computador o el celular.</p>
+
+    <section class="tarjeta" aria-labelledby="titulo-consulta">
+      <h2 id="titulo-consulta">Consultar disponibilidad</h2>
+      <form class="formulario" action="resultados.html" method="get">
+        <div class="rejilla">
+          <div class="campo">
+            <label for="fecha-entrada">Fecha de entrada</label>
+            <input id="fecha-entrada" name="fecha-entrada" type="date" value="2026-11-12" required>
+          </div>
+          <div class="campo">
+            <label for="fecha-salida">Fecha de salida</label>
+            <input id="fecha-salida" name="fecha-salida" type="date" value="2026-11-15" required>
+            <p class="campo-ayuda">La salida debe ser posterior a la entrada.</p>
+          </div>
+          <div class="campo">
+            <label for="personas">Número de huéspedes</label>
+            <select id="personas" name="personas">
+              <option value="1">1 huésped</option>
+              <option value="2" selected>2 huéspedes</option>
+              <option value="3">3 huéspedes</option>
+              <option value="4">4 huéspedes</option>
+            </select>
+          </div>
+        </div>
+        <div class="acciones">
+          <button class="boton" type="submit">Consultar disponibilidad</button>
+          <a class="boton boton-secundario" href="registro.html">Crear cuenta</a>
+        </div>
+      </form>
+    </section>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">Consulta sin registrarte.</span> Puedes ver la disponibilidad sin iniciar sesión; para reservar necesitas una cuenta.</p>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Tipos de alojamiento</h2>
+      <a href="resultados.html">Ver disponibilidad</a>
+    </div>
+
+    <div class="rejilla">
+      <article class="tarjeta">
+        <div class="marcador" role="img" aria-label="Espacio para foto del dormitorio compartido">Imagen del dormitorio</div>
+        <h3>Dormitorio compartido</h3>
+        <p class="texto-tenue">Cama individual en habitación de 6 camas.</p>
+        <p class="negrita">Desde $45.000 por noche</p>
+      </article>
+      <article class="tarjeta">
+        <div class="marcador" role="img" aria-label="Espacio para foto de la habitación doble">Imagen de la habitación</div>
+        <h3>Habitación privada doble</h3>
+        <p class="texto-tenue">Cama doble y baño privado.</p>
+        <p class="negrita">Desde $120.000 por noche</p>
+      </article>
+      <article class="tarjeta">
+        <div class="marcador" role="img" aria-label="Espacio para foto de la habitación individual">Imagen de la habitación</div>
+        <h3>Habitación privada individual</h3>
+        <p class="texto-tenue">Cama individual y baño compartido.</p>
+        <p class="negrita">Desde $90.000 por noche</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

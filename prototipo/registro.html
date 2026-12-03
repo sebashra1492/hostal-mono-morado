@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Prototipo en escala de grises</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación principal">
+        <a href="inicio.html">Inicio</a>
+        <a href="resultados.html">Disponibilidad</a>
+        <a href="registro.html" aria-current="page">Registrarse</a>
+        <a href="login.html">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="resultados.html">Disponibilidad</a>
+      <span aria-hidden="true">/</span>
+      <span>Registro</span>
+    </nav>
+
+    <h1 class="titulo">Crear cuenta de huésped</h1>
+    <p class="subtitulo">Regístrate para reservar y consultar el estado de tus reservas.</p>
+
+    <section class="tarjeta" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Datos del huésped</h2>
+      <form class="formulario" action="login.html" method="get">
+        <fieldset>
+          <legend>Datos personales</legend>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="nombre">Nombre completo</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ana Torres" required>
+            </div>
+            <div class="campo">
+              <label for="tipo-documento">Tipo de documento</label>
+              <select id="tipo-documento" name="tipo-documento" required>
+                <option value="">Selecciona una opción</option>
+                <option value="pasaporte">Pasaporte</option>
+                <option value="dni">Documento nacional</option>
+                <option value="extranjeria">Cédula de extranjería</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="documento">Número de documento</label>
+              <input id="documento" name="documento" type="text" inputmode="numeric" placeholder="A1234567" required>
+            </div>
+            <div class="campo">
+              <label for="nacionalidad">Nacionalidad</label>
+              <input id="nacionalidad" name="nacionalidad" type="text" placeholder="Argentina" required>
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+57 300 123 4567" required>
+              <p class="campo-ayuda">Solo números, espacios y el signo +.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Datos de acceso</legend>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" name="correo" type="email" autocomplete="email" placeholder="ana@correo.com" required>
+            </div>
+            <div class="campo">
+              <label for="contrasena">Contraseña</label>
+              <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" minlength="8" required>
+              <p class="campo-ayuda">Mínimo 8 caracteres.</p>
+            </div>
+            <div class="campo">
+              <label for="confirmar-contrasena">Confirmar contraseña</label>
+              <input id="confirmar-contrasena" name="confirmar-contrasena" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="acciones">
+          <button class="boton" type="submit">Crear cuenta</button>
+          <a class="boton boton-secundario" href="login.html">Ya tengo cuenta</a>
+        </div>
+      </form>
+    </section>
+
+    <div class="encabezado-seccion">
+      <h2>Ejemplos de validación</h2>
+    </div>
+
+    <div class="rejilla-2">
+      <div class="aviso aviso-error">
+        <p class="aviso-titulo">Este correo ya está registrado.</p>
+        <p>Usa otro correo o inicia sesión con tu cuenta existente.</p>
+      </div>
+      <div class="aviso aviso-error">
+        <p class="aviso-titulo">Revisa el campo Teléfono.</p>
+        <p>El teléfono debe tener solo números, espacios y el signo +.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

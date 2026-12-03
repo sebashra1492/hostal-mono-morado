@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nueva reserva — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="#">
+        Hostal Mono Morado
+        <span class="marca-sub">Sistema de gestión</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación principal">
+        <a href="#">Inicio</a>
+        <a href="#" aria-current="page">Reservas</a>
+        <a href="#">Inventario</a>
+        <a href="#">Reportes</a>
+        <a href="#">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="#">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="#">Reservas</a>
+      <span aria-hidden="true">/</span>
+      <span>Nueva reserva</span>
+    </nav>
+
+    <h1 class="titulo">Nueva reserva</h1>
+    <p class="subtitulo">
+      <span class="insignia insignia-clara">RF-10</span>
+      El sistema debe crear la reserva en estado <span class="negrita">Reservada</span> y descontar la disponibilidad al confirmarla.
+    </p>
+
+    <div class="aviso aviso-error" id="aviso-errores" role="alert" hidden>
+      <p class="aviso-titulo">No se pudo crear la reserva.</p>
+      <p id="texto-error-general">Revisa los campos marcados antes de continuar.</p>
+    </div>
+
+    <div class="rejilla-2">
+      <section class="tarjeta" aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario">Datos de la reserva</h2>
+
+        <form class="formulario" id="form-reserva" novalidate>
+          <fieldset>
+            <legend>Huésped</legend>
+
+            <div class="campo">
+              <label for="nombre-huesped">Nombre del huésped</label>
+              <input id="nombre-huesped" name="nombre-huesped" type="text" autocomplete="name" placeholder="Ana Torres" aria-describedby="error-nombre-huesped" required>
+              <p class="mensaje-error" id="error-nombre-huesped" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label for="documento">Documento</label>
+              <input id="documento" name="documento" type="text" placeholder="A1234567" aria-describedby="ayuda-documento error-documento" required>
+              <p class="campo-ayuda" id="ayuda-documento">Entre 5 y 20 letras o números, sin espacios.</p>
+              <p class="mensaje-error" id="error-documento" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Estadía</legend>
+
+            <div class="rejilla">
+              <div class="campo">
+                <label for="fecha-entrada">Fecha de entrada</label>
+                <input id="fecha-entrada" name="fecha-entrada" type="date" aria-describedby="ayuda-fecha-entrada error-fecha-entrada" required>
+                <p class="campo-ayuda" id="ayuda-fecha-entrada">No puede ser anterior a hoy.</p>
+                <p class="mensaje-error" id="error-fecha-entrada" hidden></p>
+              </div>
+
+              <div class="campo">
+                <label for="fecha-salida">Fecha de salida</label>
+                <input id="fecha-salida" name="fecha-salida" type="date" aria-describedby="ayuda-fecha-salida error-fecha-salida" required>
+                <p class="campo-ayuda" id="ayuda-fecha-salida">Debe ser posterior a la entrada.</p>
+                <p class="mensaje-error" id="error-fecha-salida" hidden></p>
+              </div>
+            </div>
+
+            <div class="rejilla">
+              <div class="campo">
+                <label for="habitacion">Habitación o cama</label>
+                <select id="habitacion" name="habitacion" aria-describedby="error-habitacion" required>
+                  <option value="">Selecciona una habitación o cama</option>
+                  <option value="privada-1" data-capacidad="2">Habitación privada doble 1 · 1 disponible · máx. 2 huéspedes</option>
+                  <option value="privada-2" data-capacidad="2">Habitación privada doble 2 · 1 disponible · máx. 2 huéspedes</option>
+                  <option value="individual-5" data-capacidad="1">Habitación privada individual 5 · 1 disponible · máx. 1 huésped</option>
+                  <option value="cama-3" data-capacidad="1">Dormitorio compartido · cama 3 · 2 disponibles · máx. 1 huésped</option>
+                </select>
+                <p class="mensaje-error" id="error-habitacion" hidden></p>
+              </div>
+
+              <div class="campo">
+                <label for="huespedes">Número de huéspedes</label>
+                <input id="huespedes" name="huespedes" type="number" min="1" step="1" value="1" aria-describedby="error-huespedes" required>
+                <p class="mensaje-error" id="error-huespedes" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="acciones">
+            <button class="boton" id="boton-confirmar" type="submit">Confirmar reserva</button>
+            <button class="boton boton-secundario" type="reset">Limpiar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen">Resumen</h2>
+        <dl class="pila-pequena">
+          <div class="linea-dato">
+            <dt>Estado</dt>
+            <dd><span class="insignia insignia-clara" id="resumen-estado">Sin confirmar</span></dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Noches</dt>
+            <dd id="resumen-noches">—</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Alojamiento</dt>
+            <dd id="resumen-alojamiento">—</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Huéspedes</dt>
+            <dd id="resumen-huespedes">—</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Código</dt>
+            <dd id="resumen-codigo">—</dd>
+          </div>
+        </dl>
+
+        <div class="aviso aviso-info">
+          <p><span class="aviso-titulo">Disponibilidad.</span> Al confirmar, el cupo del alojamiento baja una unidad y la reserva queda en estado Reservada.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="aviso aviso-exito" id="aviso-exito" role="status" tabindex="-1" hidden>
+      <p class="aviso-titulo">Reserva creada correctamente.</p>
+      <p id="texto-exito"></p>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Disponibilidad actual</h2>
+    </div>
+
+    <div class="tabla-scroll">
+      <table class="tabla" id="tabla-disponibilidad">
+        <caption>Cupos por alojamiento</caption>
+        <thead>
+          <tr>
+            <th scope="col">Alojamiento</th>
+            <th scope="col">Capacidad</th>
+            <th scope="col">Total</th>
+            <th scope="col">Ocupadas</th>
+            <th scope="col">Disponibles</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-alojamiento="privada-1">
+            <td>Habitación privada doble 1</td>
+            <td data-campo="capacidad">2</td>
+            <td data-campo="total">1</td>
+            <td data-campo="ocupadas">0</td>
+            <td data-campo="disponibles">1</td>
+            <td><span class="insignia" data-campo="estado">Disponible</span></td>
+          </tr>
+          <tr data-alojamiento="privada-2">
+            <td>Habitación privada doble 2</td>
+            <td data-campo="capacidad">2</td>
+            <td data-campo="total">1</td>
+            <td data-campo="ocupadas">0</td>
+            <td data-campo="disponibles">1</td>
+            <td><span class="insignia" data-campo="estado">Disponible</span></td>
+          </tr>
+          <tr data-alojamiento="individual-5">
+            <td>Habitación privada individual 5</td>
+            <td data-campo="capacidad">1</td>
+            <td data-campo="total">2</td>
+            <td data-campo="ocupadas">1</td>
+            <td data-campo="disponibles">1</td>
+            <td><span class="insignia" data-campo="estado">Disponible</span></td>
+          </tr>
+          <tr data-alojamiento="cama-3">
+            <td>Dormitorio compartido · cama 3</td>
+            <td data-campo="capacidad">1</td>
+            <td data-campo="total">6</td>
+            <td data-campo="ocupadas">4</td>
+            <td data-campo="disponibles">2</td>
+            <td><span class="insignia" data-campo="estado">Disponible</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · HTML5 y CSS3 · Interfaz en español.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var alojamientos = [
+        { id: "privada-1", nombre: "Habitación privada doble 1", capacidad: 2, total: 1, ocupadas: 0 },
+        { id: "privada-2", nombre: "Habitación privada doble 2", capacidad: 2, total: 1, ocupadas: 0 },
+        { id: "individual-5", nombre: "Habitación privada individual 5", capacidad: 1, total: 2, ocupadas: 1 },
+        { id: "cama-3", nombre: "Dormitorio compartido · cama 3", capacidad: 1, total: 6, ocupadas: 4 }
+      ];
+
+      var formulario = document.getElementById("form-reserva");
+      var nombre = document.getElementById("nombre-huesped");
+      var documento = document.getElementById("documento");
+      var entrada = document.getElementById("fecha-entrada");
+      var salida = document.getElementById("fecha-salida");
+      var habitacion = document.getElementById("habitacion");
+      var huespedes = document.getElementById("huespedes");
+      var botonConfirmar = document.getElementById("boton-confirmar");
+      var avisoErrores = document.getElementById("aviso-errores");
+      var textoErrorGeneral = document.getElementById("texto-error-general");
+      var avisoExito = document.getElementById("aviso-exito");
+      var textoExito = document.getElementById("texto-exito");
+      var resumenNoches = document.getElementById("resumen-noches");
+      var resumenAlojamiento = document.getElementById("resumen-alojamiento");
+      var resumenHuespedes = document.getElementById("resumen-huespedes");
+      var resumenEstado = document.getElementById("resumen-estado");
+      var resumenCodigo = document.getElementById("resumen-codigo");
+      var tabla = document.getElementById("tabla-disponibilidad");
+
+      var controles = {
+        "nombre-huesped": nombre,
+        "documento": documento,
+        "fecha-entrada": entrada,
+        "fecha-salida": salida,
+        "habitacion": habitacion,
+        "huespedes": huespedes
+      };
+
+      var idsCampos = ["nombre-huesped", "documento", "fecha-entrada", "fecha-salida", "habitacion", "huespedes"];
+      var correlativo = 2042;
+      var reservaConfirmada = false;
+
+      var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+      function disponible(alojamiento) {
+        return alojamiento.total - alojamiento.ocupadas;
+      }
+
+      function parseFecha(valor) {
+        return valor ? new Date(valor + "T00:00:00") : null;
+      }
+
+      function fechaValida(valor) {
+        var fecha = parseFecha(valor);
+        return fecha !== null && !isNaN(fecha.getTime());
+      }
+
+      function hoyISO() {
+        var hoy = new Date();
+        var mes = String(hoy.getMonth() + 1).padStart(2, "0");
+        var dia = String(hoy.getDate()).padStart(2, "0");
+        return hoy.getFullYear() + "-" + mes + "-" + dia;
+      }
+
+      function formatoFecha(valor) {
+        var fecha = parseFecha(valor);
+        if (!fecha) {
+          return "—";
+        }
+        return fecha.getDate() + " " + MESES[fecha.getMonth()] + " " + fecha.getFullYear();
+      }
+
+      function calcularNoches() {
+        if (!fechaValida(entrada.value) || !fechaValida(salida.value)) {
+          return 0;
+        }
+        var diferencia = parseFecha(salida.value) - parseFecha(entrada.value);
+        return Math.round(diferencia / 86400000);
+      }
+
+      function alojamientoSeleccionado() {
+        var id = habitacion.value;
+        for (var i = 0; i < alojamientos.length; i++) {
+          if (alojamientos[i].id === id) {
+            return alojamientos[i];
+          }
+        }
+        return null;
+      }
+
+      function errorDe(id) {
+        return document.getElementById("error-" + id);
+      }
+
+      function marcarError(id, mensaje) {
+        var control = controles[id];
+        var error = errorDe(id);
+
+        if (mensaje) {
+          control.classList.add("campo-error");
+          control.setAttribute("aria-invalid", "true");
+          error.textContent = mensaje;
+          error.hidden = false;
+        } else {
+          control.classList.remove("campo-error");
+          control.removeAttribute("aria-invalid");
+          error.textContent = "";
+          error.hidden = true;
+        }
+      }
+
+      function validarNombre() {
+        var valor = nombre.value.trim();
+        if (!valor) {
+          return "Ingresa el nombre del huésped.";
+        }
+        if (valor.length < 3) {
+          return "El nombre debe tener al menos 3 caracteres.";
+        }
+        if (valor.length > 60) {
+          return "El nombre no puede superar 60 caracteres.";
+        }
+        if (!/^\p{L}+(?:\s+\p{L}+)*$/u.test(valor)) {
+          return "El nombre solo puede contener letras y espacios.";
+        }
+        return "";
+      }
+
+      function validarDocumento() {
+        var valor = documento.value.trim();
+        if (!valor) {
+          return "Ingresa el documento del huésped.";
+        }
+        if (!/^[A-Za-z0-9]{5,20}$/.test(valor)) {
+          return "El documento debe tener entre 5 y 20 letras o números, sin espacios.";
+        }
+        return "";
+      }
+
+      function validarEntrada() {
+        if (!entrada.value) {
+          return "Selecciona la fecha de entrada.";
+        }
+        if (!fechaValida(entrada.value)) {
+          return "La fecha de entrada no es válida.";
+        }
+        if (entrada.value < hoyISO()) {
+          return "La fecha de entrada no puede ser anterior a hoy.";
+        }
+        return "";
+      }
+
+      function validarSalida() {
+        if (!salida.value) {
+          return "Selecciona la fecha de salida.";
+        }
+        if (!fechaValida(salida.value)) {
+          return "La fecha de salida no es válida.";
+        }
+        if (!entrada.value || !fechaValida(entrada.value)) {
+          return "Selecciona primero una fecha de entrada válida.";
+        }
+        if (salida.value <= entrada.value) {
+          return "La fecha de salida debe ser posterior a la entrada.";
+        }
+        return "";
+      }
+
+      function validarHabitacion() {
+        if (!habitacion.value) {
+          return "Selecciona una habitación o cama.";
+        }
+        var alojamiento = alojamientoSeleccionado();
+        if (!alojamiento) {
+          return "El alojamiento seleccionado no es válido.";
+        }
+        if (disponible(alojamiento) <= 0) {
+          return "Ese alojamiento ya no tiene disponibilidad.";
+        }
+        return "";
+      }
+
+      function validarHuespedes() {
+        var valor = huespedes.value.trim();
+        if (!valor) {
+          return "Indica el número de huéspedes.";
+        }
+        var cantidad = Number(valor);
+        if (!Number.isInteger(cantidad) || cantidad < 1) {
+          return "El número de huéspedes debe ser un entero mayor que cero.";
+        }
+        var alojamiento = alojamientoSeleccionado();
+        if (alojamiento && cantidad > alojamiento.capacidad) {
+          return "Este alojamiento admite hasta " + alojamiento.capacidad + " huésped" + (alojamiento.capacidad === 1 ? "" : "es") + ".";
+        }
+        return "";
+      }
+
+      var validadores = {
+        "nombre-huesped": validarNombre,
+        "documento": validarDocumento,
+        "fecha-entrada": validarEntrada,
+        "fecha-salida": validarSalida,
+        "habitacion": validarHabitacion,
+        "huespedes": validarHuespedes
+      };
+
+      function validarCampo(id) {
+        var mensaje = validadores[id]();
+        marcarError(id, mensaje);
+        return mensaje === "";
+      }
+
+      function revalidarSiTieneError(id) {
+        if (controles[id].getAttribute("aria-invalid") === "true") {
+          validarCampo(id);
+        }
+      }
+
+      function actualizarResumen() {
+        var alojamiento = alojamientoSeleccionado();
+        var noches = calcularNoches();
+        resumenAlojamiento.textContent = alojamiento ? alojamiento.nombre : "—";
+        resumenHuespedes.textContent = huespedes.value ? huespedes.value : "—";
+        resumenNoches.textContent = noches > 0 ? noches + " noche" + (noches === 1 ? "" : "s") : "—";
+      }
+
+      function actualizarLimiteHuespedes() {
+        var alojamiento = alojamientoSeleccionado();
+        if (alojamiento) {
+          huespedes.max = String(alojamiento.capacidad);
+          if (Number(huespedes.value) > alojamiento.capacidad) {
+            huespedes.value = String(alojamiento.capacidad);
+          }
+        } else {
+          huespedes.removeAttribute("max");
+        }
+      }
+
+      function renderOpciones() {
+        var seleccion = habitacion.value;
+        habitacion.textContent = "";
+
+        var inicial = document.createElement("option");
+        inicial.value = "";
+        inicial.textContent = "Selecciona una habitación o cama";
+        habitacion.appendChild(inicial);
+
+        alojamientos.forEach(function (alojamiento) {
+          var cupos = disponible(alojamiento);
+          var opcion = document.createElement("option");
+          opcion.value = alojamiento.id;
+          opcion.dataset.capacidad = String(alojamiento.capacidad);
+
+          var texto = alojamiento.nombre + " · " + cupos + " disponible" + (cupos === 1 ? "" : "s") +
+            " · máx. " + alojamiento.capacidad + " huésped" + (alojamiento.capacidad === 1 ? "" : "es");
+
+          if (cupos === 0) {
+            opcion.disabled = true;
+            texto += " · sin cupo";
+          }
+
+          opcion.textContent = texto;
+          if (alojamiento.id === seleccion && cupos > 0) {
+            opcion.selected = true;
+          }
+          habitacion.appendChild(opcion);
+        });
+      }
+
+      function renderDisponibilidad() {
+        var filas = tabla.querySelectorAll("tbody tr");
+        filas.forEach(function (fila) {
+          var alojamiento = null;
+          for (var i = 0; i < alojamientos.length; i++) {
+            if (alojamientos[i].id === fila.dataset.alojamiento) {
+              alojamiento = alojamientos[i];
+            }
+          }
+          if (!alojamiento) {
+            return;
+          }
+
+          var cupos = disponible(alojamiento);
+          fila.querySelector('[data-campo="capacidad"]').textContent = alojamiento.capacidad;
+          fila.querySelector('[data-campo="total"]').textContent = alojamiento.total;
+          fila.querySelector('[data-campo="ocupadas"]').textContent = alojamiento.ocupadas;
+          fila.querySelector('[data-campo="disponibles"]').textContent = cupos;
+
+          var estado = fila.querySelector('[data-campo="estado"]');
+          estado.textContent = cupos > 0 ? "Disponible" : "Sin cupo";
+          estado.className = cupos > 0 ? "insignia" : "insignia insignia-borde";
+          fila.classList.toggle("fila-alerta", cupos === 0);
+        });
+
+        renderOpciones();
+      }
+
+      function ocultarExito() {
+        if (!avisoExito.hidden) {
+          avisoExito.hidden = true;
+        }
+        reservaConfirmada = false;
+        resumenEstado.textContent = "Sin confirmar";
+        resumenEstado.className = "insignia insignia-clara";
+        resumenCodigo.textContent = "—";
+      }
+
+      function limpiarErrores() {
+        idsCampos.forEach(function (id) {
+          marcarError(id, "");
+        });
+      }
+
+      entrada.min = hoyISO();
+      salida.min = hoyISO();
+
+      idsCampos.forEach(function (id) {
+        var control = controles[id];
+        control.addEventListener("blur", function () {
+          validarCampo(id);
+        });
+        control.addEventListener("input", function () {
+          revalidarSiTieneError(id);
+        });
+        if (control.tagName === "SELECT" || control.type === "date" || control.type === "number") {
+          control.addEventListener("change", function () {
+            validarCampo(id);
+          });
+        }
+      });
+
+      entrada.addEventListener("change", function () {
+        salida.min = entrada.value || hoyISO();
+        validarCampo("fecha-entrada");
+        if (salida.value) {
+          validarCampo("fecha-salida");
+        }
+        actualizarResumen();
+      });
+
+      salida.addEventListener("change", function () {
+        validarCampo("fecha-salida");
+        actualizarResumen();
+      });
+
+      habitacion.addEventListener("change", function () {
+        actualizarLimiteHuespedes();
+        validarCampo("habitacion");
+        if (huespedes.value) {
+          validarCampo("huespedes");
+        }
+        actualizarResumen();
+      });
+
+      huespedes.addEventListener("input", function () {
+        actualizarResumen();
+      });
+
+      formulario.addEventListener("input", function () {
+        ocultarExito();
+      });
+
+      formulario.addEventListener("change", function () {
+        ocultarExito();
+      });
+
+      formulario.addEventListener("reset", function () {
+        limpiarErrores();
+        avisoErrores.hidden = true;
+        avisoExito.hidden = true;
+        salida.min = hoyISO();
+        actualizarResumen();
+        resumenEstado.textContent = "Sin confirmar";
+        resumenEstado.className = "insignia insignia-clara";
+        resumenCodigo.textContent = "—";
+      });
+
+      formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        ocultarExito();
+
+        var invalidos = 0;
+        var primerInvalido = null;
+
+        idsCampos.forEach(function (id) {
+          var valido = validarCampo(id);
+          if (!valido) {
+            invalidos += 1;
+            if (!primerInvalido) {
+              primerInvalido = id;
+            }
+          }
+        });
+
+        if (primerInvalido) {
+          textoErrorGeneral.textContent = invalidos === 1
+            ? "Revisa el campo marcado antes de continuar."
+            : "Revisa los " + invalidos + " campos marcados antes de continuar.";
+          avisoErrores.hidden = false;
+          controles[primerInvalido].focus();
+          return;
+        }
+
+        avisoErrores.hidden = true;
+
+        var alojamiento = alojamientoSeleccionado();
+        var noches = calcularNoches();
+        var codigo = "HMM-" + String(correlativo).padStart(4, "0");
+        correlativo += 1;
+
+        var datos = {
+          nombre: alojamiento.nombre,
+          entrada: entrada.value,
+          salida: salida.value,
+          huespedes: huespedes.value,
+          noches: noches
+        };
+
+        alojamiento.ocupadas += 1;
+        renderDisponibilidad();
+
+        formulario.reset();
+        limpiarErrores();
+        avisoErrores.hidden = true;
+
+        reservaConfirmada = true;
+        resumenNoches.textContent = datos.noches + " noche" + (datos.noches === 1 ? "" : "s");
+        resumenAlojamiento.textContent = datos.nombre;
+        resumenHuespedes.textContent = datos.huespedes;
+        resumenEstado.textContent = "Reservada";
+        resumenEstado.className = "insignia insignia-oscura";
+        resumenCodigo.textContent = codigo;
+
+        textoExito.textContent = "Reserva " + codigo + " creada en estado Reservada para " + datos.nombre +
+          ", del " + formatoFecha(datos.entrada) + " al " + formatoFecha(datos.salida) +
+          ". Quedan " + disponible(alojamiento) + " cupo" + (disponible(alojamiento) === 1 ? "" : "s") + " disponibles.";
+        avisoExito.hidden = false;
+        avisoExito.focus();
+
+        botonConfirmar.disabled = true;
+        botonConfirmar.textContent = "Reserva creada";
+        window.setTimeout(function () {
+          botonConfirmar.disabled = false;
+          botonConfirmar.textContent = "Confirmar reserva";
+        }, 2000);
+      });
+
+      renderDisponibilidad();
+      actualizarResumen();
+    }());
+  </script>
+</body>
+</html>

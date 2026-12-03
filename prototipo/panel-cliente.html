@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis reservas — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Área del cliente</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación del cliente">
+        <a href="inicio.html">Inicio</a>
+        <a href="panel-cliente.html" aria-current="page">Mis reservas</a>
+        <a href="reserva.html">Reservar</a>
+        <a href="solicitud.html">Solicitudes</a>
+        <a href="login.html">Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Mis reservas</span>
+    </nav>
+
+    <h1 class="titulo">Hola, Ana Torres</h1>
+    <p class="subtitulo">Este es el estado de tus reservas y tu cuenta.</p>
+
+    <div class="rejilla">
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Próxima llegada</p>
+        <p class="metrica">12 nov 2026</p>
+        <p class="metrica-nota">Habitación privada doble 2</p>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Reserva activa</p>
+        <p class="metrica">HMM-2041</p>
+        <p class="metrica-nota"><span class="insignia insignia-oscura">Reservada</span></p>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Saldo pendiente</p>
+        <p class="metrica">$75.000</p>
+        <p class="metrica-nota">Depósito de $90.000 registrado</p>
+      </div>
+    </div>
+
+    <div class="acciones">
+      <a class="boton" href="reserva.html">Nueva reserva</a>
+      <a class="boton boton-secundario" href="solicitud.html">Solicitar extensión o consumo</a>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Mis reservas</h2>
+      <a href="resultados.html">Consultar disponibilidad</a>
+    </div>
+
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <caption>Historial y reservas activas</caption>
+        <thead>
+          <tr>
+            <th scope="col">Código</th>
+            <th scope="col">Alojamiento</th>
+            <th scope="col">Fechas</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Total</th>
+            <th scope="col">Saldo</th>
+            <th scope="col">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">HMM-2041</td>
+            <td>Privada doble 2</td>
+            <td>12 – 15 nov 2026</td>
+            <td><span class="insignia insignia-oscura">Reservada</span></td>
+            <td>$360.000</td>
+            <td>$75.000</td>
+            <td><a href="reserva.html">Ver detalle</a></td>
+          </tr>
+          <tr>
+            <td class="mono">HMM-2100</td>
+            <td>Privada individual 5</td>
+            <td>20 – 22 nov 2026</td>
+            <td><span class="insignia insignia-clara">Registro previo</span></td>
+            <td>$180.000</td>
+            <td>$180.000</td>
+            <td><a href="reserva.html">Ver detalle</a></td>
+          </tr>
+          <tr>
+            <td class="mono">HMM-1987</td>
+            <td>Dormitorio · cama 4</td>
+            <td>02 – 05 oct 2026</td>
+            <td><span class="insignia insignia-borde">Check-out</span></td>
+            <td>$135.000</td>
+            <td>$0</td>
+            <td><a href="reserva.html">Ver detalle</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">Estados de una reserva:</span> Registro previo → Reservada → Check-in → Check-out. Una reserva puede cancelarse si no llegas en la fecha indicada.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

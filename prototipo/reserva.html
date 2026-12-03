@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Área del cliente</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación del cliente">
+        <a href="inicio.html">Inicio</a>
+        <a href="panel-cliente.html">Mis reservas</a>
+        <a href="reserva.html" aria-current="page">Reservar</a>
+        <a href="solicitud.html">Solicitudes</a>
+        <a href="login.html">Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="resultados.html">Disponibilidad</a>
+      <span aria-hidden="true">/</span>
+      <span>Reservar</span>
+    </nav>
+
+    <h1 class="titulo">Confirmar reserva</h1>
+    <p class="subtitulo">Revisa los datos y registra el depósito para asegurar tu cupo.</p>
+
+    <div class="rejilla-2">
+      <section class="tarjeta" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen">Resumen de la estadía</h2>
+        <dl class="pila-pequena">
+          <div class="linea-dato">
+            <dt>Alojamiento</dt>
+            <dd>Habitación privada doble 2</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Fechas</dt>
+            <dd>12 – 15 nov 2026</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Noches</dt>
+            <dd>3</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Precio por noche</dt>
+            <dd>$120.000</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Total</dt>
+            <dd>$360.000</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Depósito requerido</dt>
+            <dd>$90.000</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario">Datos de la reserva</h2>
+        <form class="formulario" action="panel-cliente.html" method="get">
+          <div class="campo">
+            <label for="huesped">Huésped</label>
+            <input id="huesped" name="huesped" type="text" value="Ana Torres" readonly>
+          </div>
+
+          <div class="campo">
+            <label for="habitacion">Habitación o cama</label>
+            <select id="habitacion" name="habitacion">
+              <option value="privada-2" selected>Habitación privada doble 2</option>
+              <option value="privada-5">Habitación privada individual 5</option>
+              <option value="cama-3">Dormitorio compartido · cama 3</option>
+            </select>
+          </div>
+
+          <div class="rejilla">
+            <div class="campo">
+              <label for="entrada">Fecha de entrada</label>
+              <input id="entrada" name="entrada" type="date" value="2026-11-12" required>
+            </div>
+            <div class="campo">
+              <label for="salida">Fecha de salida</label>
+              <input id="salida" name="salida" type="date" value="2026-11-15" required>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Pago del depósito</legend>
+            <div class="rejilla">
+              <div class="campo">
+                <label for="metodo-pago">Método de pago</label>
+                <select id="metodo-pago" name="metodo-pago" required>
+                  <option value="tarjeta">Tarjeta</option>
+                  <option value="efectivo">Efectivo</option>
+                  <option value="transferencia">Transferencia</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="tipo-pago">Tipo de pago</label>
+                <select id="tipo-pago" name="tipo-pago" required>
+                  <option value="debito">Débito</option>
+                  <option value="credito">Crédito</option>
+                  <option value="transferencia">Transferencia bancaria</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="referencia">Referencia de la transacción</label>
+                <input id="referencia" name="referencia" type="text" placeholder="TRX-2026-00841" required>
+              </div>
+              <div class="campo">
+                <label for="monto-deposito">Monto del depósito</label>
+                <input id="monto-deposito" name="monto-deposito" type="number" min="0" step="1000" value="90000" required>
+              </div>
+            </div>
+            <p class="campo-ayuda">Estado del pago: <span class="insignia insignia-clara">Pendiente</span></p>
+          </fieldset>
+
+          <div class="acciones">
+            <button class="boton" type="submit">Confirmar reserva</button>
+            <a class="boton boton-secundario" href="panel-cliente.html">Cancelar</a>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">El cupo se bloquea al confirmar.</span> Si otra persona toma la habitación al mismo tiempo, verá el mensaje «Esa habitación ya no está disponible».</p>
+    </div>
+
+    <div class="aviso aviso-error">
+      <p class="aviso-titulo">Esa habitación ya no está disponible.</p>
+      <p>Selecciona otra habitación o consulta nuevas fechas.</p>
+      <div class="acciones">
+        <a class="boton boton-secundario" href="resultados.html">Ver disponibilidad</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

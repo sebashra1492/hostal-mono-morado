@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del administrador — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Administración</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación de administración">
+        <a href="admin.html" aria-current="page">Panel</a>
+        <a href="tarifas.html">Tarifas</a>
+        <a href="inventario.html">Inventario</a>
+        <a href="reportes.html">Reportes</a>
+        <a href="recepcion.html">Recepción</a>
+        <a href="login.html">Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Administración</span>
+    </nav>
+
+    <h1 class="titulo">Panel del administrador</h1>
+    <p class="subtitulo">Resumen de ventas, ocupación e inventario del hostal.</p>
+
+    <div class="rejilla">
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Ventas del mes</p>
+        <p class="metrica">$4.820.000</p>
+        <p class="metrica-nota">Noviembre de 2026</p>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Ocupación</p>
+        <p class="metrica">70%</p>
+        <div class="barra" role="img" aria-label="Ocupación del 70 por ciento">
+          <div class="barra-valor ancho-70"></div>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Productos bajo mínimo</p>
+        <p class="metrica">3</p>
+        <p class="metrica-nota"><a href="inventario.html">Revisar inventario</a></p>
+      </div>
+      <div class="tarjeta">
+        <p class="metrica-etiqueta">Reservas activas</p>
+        <p class="metrica">12</p>
+        <p class="metrica-nota">4 llegan esta semana</p>
+      </div>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Gestión</h2>
+    </div>
+
+    <div class="rejilla">
+      <article class="tarjeta">
+        <h3>Tarifas</h3>
+        <p class="texto-tenue">Edita los precios por habitación. Las reservas existentes conservan su tarifa.</p>
+        <a class="boton boton-secundario" href="tarifas.html">Gestionar tarifas</a>
+      </article>
+      <article class="tarjeta">
+        <h3>Inventario</h3>
+        <p class="texto-tenue">Agrega, edita o desactiva productos y revisa las alertas de stock.</p>
+        <a class="boton boton-secundario" href="inventario.html">Gestionar inventario</a>
+      </article>
+      <article class="tarjeta">
+        <h3>Ventas y reportes</h3>
+        <p class="texto-tenue">Consulta el historial de ventas y genera el reporte de migración.</p>
+        <a class="boton boton-secundario" href="reportes.html">Ver reportes</a>
+      </article>
+      <article class="tarjeta">
+        <h3>Operación de recepción</h3>
+        <p class="texto-tenue">Supervisa reservas, llegadas, salidas y cuentas pendientes.</p>
+        <a class="boton boton-secundario" href="recepcion.html">Ir a recepción</a>
+      </article>
+    </div>
+
+    <div class="encabezado-seccion">
+      <h2>Alertas de stock</h2>
+      <a href="inventario.html">Ver todo el inventario</a>
+    </div>
+
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <caption>Productos en o por debajo del stock mínimo</caption>
+        <thead>
+          <tr>
+            <th scope="col">Producto</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Disponible</th>
+            <th scope="col">Stock mínimo</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="fila-alerta">
+            <td>Agua</td>
+            <td>Bebidas</td>
+            <td>2</td>
+            <td>6</td>
+            <td><span class="insignia insignia-borde">Stock bajo</span></td>
+          </tr>
+          <tr class="fila-alerta">
+            <td>Cerveza</td>
+            <td>Bebidas</td>
+            <td>4</td>
+            <td>6</td>
+            <td><span class="insignia insignia-borde">Stock bajo</span></td>
+          </tr>
+          <tr class="fila-alerta">
+            <td>Snack</td>
+            <td>Alimentos</td>
+            <td>1</td>
+            <td>5</td>
+            <td><span class="insignia insignia-borde">Stock bajo</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">Acceso restringido:</span> solo el administrador puede ver esta pantalla. <a href="acceso-denegado.html">Ver ejemplo de acceso denegado</a>.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

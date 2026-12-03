@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de reserva — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Recepción</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación de recepción">
+        <a href="recepcion.html">Panel</a>
+        <a href="nueva-reserva.html">Nueva reserva</a>
+        <a href="checkin.html" aria-current="page">Check-in / out</a>
+        <a href="cuenta.html">Cuentas</a>
+        <a href="login.html">Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="recepcion.html">Recepción</a>
+      <span aria-hidden="true">/</span>
+      <span>Reserva HMM-2041</span>
+    </nav>
+
+    <h1 class="titulo">Reserva HMM-2041</h1>
+    <p class="subtitulo">Check-in, check-out y cancelación por no-show.</p>
+
+    <div class="tarjeta">
+      <h2>Estado de la reserva</h2>
+      <ol class="timeline">
+        <li>Registro previo</li>
+        <li class="activo">Reservada</li>
+        <li>Check-in</li>
+        <li>Check-out</li>
+      </ol>
+      <p class="campo-ayuda">Una reserva también puede cancelarse si el huésped no llega en la fecha indicada.</p>
+    </div>
+
+    <div class="rejilla-2">
+      <section class="tarjeta" aria-labelledby="titulo-huesped">
+        <h2 id="titulo-huesped">Datos del huésped</h2>
+        <dl class="pila-pequena">
+          <div class="linea-dato">
+            <dt>Nombre</dt>
+            <dd>Ana Torres</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Documento</dt>
+            <dd>A1234567 · Pasaporte</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Nacionalidad</dt>
+            <dd>Argentina</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Teléfono</dt>
+            <dd>+57 300 123 4567</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Correo</dt>
+            <dd>ana@correo.com</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-estadia">
+        <h2 id="titulo-estadia">Estadía y pago</h2>
+        <dl class="pila-pequena">
+          <div class="linea-dato">
+            <dt>Alojamiento</dt>
+            <dd>Habitación privada doble 2</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Entrada</dt>
+            <dd>12 nov 2026</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Salida</dt>
+            <dd>15 nov 2026</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Canal de origen</dt>
+            <dd>Web</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Total</dt>
+            <dd>$360.000</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Anticipo</dt>
+            <dd>$90.000</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Saldo</dt>
+            <dd>$75.000</dd>
+          </div>
+          <div class="linea-dato">
+            <dt>Estado del pago</dt>
+            <dd><span class="insignia insignia-clara">Pendiente</span></dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="acciones">
+      <a class="boton" href="cuenta.html">Registrar check-in y ver cuenta</a>
+      <a class="boton boton-secundario" href="recepcion.html">Registrar check-out</a>
+      <a class="boton boton-peligro" href="recepcion.html">Cancelar por no-show</a>
+    </div>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">Check-out con saldo:</span> si hay consumos o pagos pendientes, el sistema pedirá confirmación explícita antes de finalizar.</p>
+    </div>
+
+    <div class="aviso aviso-error">
+      <p class="aviso-titulo">La reserva ya fue procesada.</p>
+      <p>No se puede repetir el check-in o check-out de esta reserva.</p>
+    </div>
+
+    <div class="aviso aviso-info">
+      <p><span class="aviso-titulo">Prueba de permisos:</span> un usuario sin autorización que intente esta acción verá la <a href="acceso-denegado.html">pantalla de acceso denegado</a>.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>

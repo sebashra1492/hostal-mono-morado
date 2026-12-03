@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plantilla base — Hostal Mono Morado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <!-- Cabecera: reemplazar los enlaces del nav según el rol de la pantalla -->
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a class="marca" href="inicio.html">
+        Hostal Mono Morado
+        <span class="marca-sub">Prototipo en escala de grises</span>
+      </a>
+      <nav class="nav-rol" aria-label="Navegación principal">
+        <a href="inicio.html" aria-current="page">Inicio</a>
+        <a href="panel-cliente.html">Cliente</a>
+        <a href="recepcion.html">Recepción</a>
+        <a href="admin.html">Administración</a>
+        <a href="login.html">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor contenido">
+    <!-- Ruta de navegación -->
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="inicio.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Pantalla de ejemplo</span>
+    </nav>
+
+    <h1 class="titulo">Título de la pantalla</h1>
+    <p class="subtitulo">Descripción breve de lo que el usuario puede hacer aquí.</p>
+
+    <!-- Contenido principal: usar tarjetas, rejillas, tablas y formularios -->
+    <section class="tarjeta" aria-labelledby="titulo-ejemplo">
+      <h2 id="titulo-ejemplo">Sección de ejemplo</h2>
+
+      <form class="formulario" action="#" method="get">
+        <div class="campo">
+          <label for="campo-ejemplo">Etiqueta del campo</label>
+          <input id="campo-ejemplo" name="campo-ejemplo" type="text" placeholder="Texto de ayuda">
+          <p class="campo-ayuda">Texto de ayuda opcional.</p>
+        </div>
+
+        <fieldset>
+          <legend>Grupo de campos</legend>
+          <div class="campo">
+            <label for="campo-select">Selección</label>
+            <select id="campo-select" name="campo-select">
+              <option value="1">Opción uno</option>
+              <option value="2">Opción dos</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <div class="acciones">
+          <button class="boton" type="submit">Acción principal</button>
+          <a class="boton boton-secundario" href="inicio.html">Cancelar</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- Ejemplo de tabla -->
+    <div class="encabezado-seccion">
+      <h2>Tabla de ejemplo</h2>
+    </div>
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <caption>Datos de ejemplo</caption>
+        <thead>
+          <tr>
+            <th scope="col">Columna</th>
+            <th scope="col">Otra columna</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Valor</td>
+            <td><span class="insignia">Estado</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Hostal Mono Morado · Prototipo sin backend · Solo HTML, CSS y JavaScript puro.</p>
+    </div>
+  </footer>
+</body>
+</html>
