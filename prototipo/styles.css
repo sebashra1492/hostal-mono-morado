@@ -1,6 +1,7 @@
 /* ============================================================
-   Hostal Mono Morado — Prototipo en escala de grises
-   Único archivo de estilos. Sin frameworks ni librerías.
+   Hostal Mono Morado — Hoja de estilos base
+   Paleta en :root · Escala de grises con acentos morados
+   HTML5 + CSS3. Sin frameworks ni librerías.
    ============================================================ */
 
 :root {
@@ -17,6 +18,18 @@
   --gris-800: #262626;
   --gris-900: #111111;
 
+  /* Acentos morados */
+  --morado-050: #f6f2fa;
+  --morado-100: #ece3f6;
+  --morado-200: #d9c8ec;
+  --morado-300: #bfa3de;
+  --morado-400: #a07ccb;
+  --morado-500: #8259b4;
+  --morado-600: #6a4397;
+  --morado-700: #523278;
+  --morado-800: #3b2459;
+  --morado-900: #26173b;
+
   /* Variables semánticas */
   --fondo: var(--gris-050);
   --superficie: var(--gris-000);
@@ -24,10 +37,19 @@
   --texto-suave: var(--gris-600);
   --borde: var(--gris-300);
   --borde-fuerte: var(--gris-500);
+  --acento: var(--morado-600);
+  --acento-fuerte: var(--morado-700);
+  --acento-suave: var(--morado-100);
+  --foco: var(--morado-400);
+
+  /* Layout y tipografía */
   --radio: 8px;
   --sombra: 0 1px 2px rgba(0, 0, 0, 0.08);
   --fuente: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --ancho: 1080px;
 }
+
+/* ---------- Base ---------- */
 
 *,
 *::before,
@@ -54,36 +76,64 @@ img {
 }
 
 a {
-  color: var(--gris-800);
+  color: var(--acento-fuerte);
 }
 
 a:hover {
-  color: var(--gris-900);
+  color: var(--morado-900);
 }
 
-/* Accesibilidad */
+::selection {
+  background: var(--morado-200);
+}
+
+/* ---------- Enlace de salto ---------- */
+
 .salto-contenido {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--gris-900);
-  color: var(--gris-000);
-  padding: 0.5rem 0.75rem;
   z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--morado-800);
+  color: var(--gris-000);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .salto-contenido:focus {
   left: 0.5rem;
   top: 0.5rem;
+  color: var(--gris-000);
 }
 
-/* Estructura */
+/* ---------- Contenedor ---------- */
+
 .contenedor {
   width: 100%;
-  max-width: 1080px;
+  max-width: var(--ancho);
   margin: 0 auto;
   padding: 0 1rem;
 }
+
+.contenido {
+  padding-bottom: 2rem;
+}
+
+/* ---------- Título y subtítulo ---------- */
+
+.titulo {
+  margin: 0.25rem 0;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.subtitulo {
+  margin: 0 0 1.25rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Cabecera ---------- */
 
 .cabecera {
   background: var(--superficie);
@@ -100,20 +150,30 @@ a:hover {
   padding-bottom: 0.75rem;
 }
 
+/* ---------- Marca ---------- */
+
 .marca {
-  text-decoration: none;
+  padding-left: 0.6rem;
+  border-left: 4px solid var(--acento);
   color: var(--gris-900);
-  font-weight: 700;
   font-size: 1.05rem;
+  font-weight: 700;
   line-height: 1.2;
+  text-decoration: none;
+}
+
+.marca:hover {
+  color: var(--morado-800);
 }
 
 .marca-sub {
   display: block;
-  font-weight: 400;
-  font-size: 0.75rem;
   color: var(--texto-suave);
+  font-size: 0.75rem;
+  font-weight: 400;
 }
+
+/* ---------- Navegación por rol ---------- */
 
 .nav-rol {
   display: flex;
@@ -122,60 +182,51 @@ a:hover {
 }
 
 .nav-rol a {
-  text-decoration: none;
-  color: var(--gris-800);
   padding: 0.35rem 0.7rem;
   border: 1px solid transparent;
   border-radius: 999px;
+  color: var(--gris-800);
   font-size: 0.9rem;
+  text-decoration: none;
 }
 
 .nav-rol a:hover {
-  background: var(--gris-100);
+  background: var(--morado-050);
+  color: var(--morado-800);
 }
 
 .nav-rol a[aria-current="page"] {
-  background: var(--gris-100);
-  border-color: var(--gris-400);
+  background: var(--acento-suave);
+  border-color: var(--morado-300);
+  color: var(--morado-900);
   font-weight: 700;
 }
+
+/* ---------- Migas ---------- */
 
 .migas {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
   margin: 1.25rem 0 0.4rem;
-  font-size: 0.85rem;
   color: var(--texto-suave);
+  font-size: 0.85rem;
 }
 
 .migas a {
-  color: var(--gris-700);
+  color: var(--morado-800);
 }
 
 .migas span[aria-hidden="true"] {
   color: var(--gris-400);
 }
 
-.titulo {
-  margin: 0.25rem 0;
-  font-size: 1.6rem;
-  line-height: 1.2;
-}
-
-.subtitulo {
-  margin: 0 0 1.25rem;
-  color: var(--texto-suave);
-}
-
-.contenido {
-  padding-bottom: 2rem;
-}
+/* ---------- Pie ---------- */
 
 .pie {
-  border-top: 1px solid var(--borde);
   margin-top: 2.5rem;
   padding: 1.25rem 0;
+  border-top: 1px solid var(--borde);
   color: var(--texto-suave);
   font-size: 0.85rem;
 }
@@ -184,12 +235,13 @@ a:hover {
   margin: 0;
 }
 
-/* Contenedores y rejillas */
+/* ---------- Tarjeta ---------- */
+
 .tarjeta {
-  background: var(--superficie);
+  padding: 1rem;
   border: 1px solid var(--borde);
   border-radius: var(--radio);
-  padding: 1rem;
+  background: var(--superficie);
   box-shadow: var(--sombra);
 }
 
@@ -202,6 +254,8 @@ a:hover {
   margin: 0 0 0.5rem;
   font-size: 1rem;
 }
+
+/* ---------- Rejillas ---------- */
 
 .rejilla {
   display: grid;
@@ -225,25 +279,30 @@ a:hover {
   gap: 0.45rem;
 }
 
+/* ---------- Métrica ---------- */
+
 .metrica-etiqueta {
   margin: 0;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--texto-suave);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .metrica {
   margin: 0.2rem 0 0;
+  color: var(--morado-800);
   font-size: 1.55rem;
   font-weight: 700;
 }
 
 .metrica-nota {
   margin: 0.25rem 0 0;
-  font-size: 0.85rem;
   color: var(--texto-suave);
+  font-size: 0.85rem;
 }
+
+/* ---------- Encabezado de sección ---------- */
 
 .encabezado-seccion {
   display: flex;
@@ -252,293 +311,18 @@ a:hover {
   justify-content: space-between;
   gap: 0.5rem;
   margin: 1.5rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--morado-200);
 }
 
-.encabezado-seccion h2 {
+.encabezado-seccion h2,
+.encabezado-seccion h3 {
   margin: 0;
   font-size: 1.15rem;
 }
 
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
+/* ---------- Lista de datos ---------- */
 
-/* Formularios */
-.formulario {
-  display: grid;
-  gap: 0.9rem;
-}
-
-fieldset {
-  margin: 0;
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  padding: 1rem;
-  min-width: 0;
-}
-
-legend {
-  padding: 0 0.35rem;
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.campo {
-  display: grid;
-  gap: 0.3rem;
-}
-
-.campo label {
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.campo-ayuda {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--texto-suave);
-}
-
-.mensaje-error {
-  margin: 0;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--gris-900);
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  font: inherit;
-  color: var(--gris-900);
-  background: var(--gris-000);
-  border: 1px solid var(--gris-400);
-  border-radius: 6px;
-  padding: 0.5rem 0.6rem;
-}
-
-input[readonly],
-textarea[readonly] {
-  background: var(--gris-100);
-  color: var(--gris-700);
-  border-style: dashed;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: 2px solid var(--gris-600);
-  outline-offset: 1px;
-}
-
-.campo-error {
-  border: 2px dashed var(--gris-700);
-  background: var(--gris-100);
-}
-
-/* Botones */
-.boton {
-  display: inline-block;
-  padding: 0.55rem 0.95rem;
-  font: inherit;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  color: var(--gris-000);
-  background: var(--gris-900);
-  border: 1px solid var(--gris-900);
-  border-radius: 6px;
-}
-
-.boton:hover {
-  background: var(--gris-700);
-  border-color: var(--gris-700);
-  color: var(--gris-000);
-}
-
-.boton:focus-visible {
-  outline: 3px solid var(--gris-500);
-  outline-offset: 2px;
-}
-
-.boton-secundario {
-  color: var(--gris-900);
-  background: var(--superficie);
-  border-color: var(--borde-fuerte);
-}
-
-.boton-secundario:hover {
-  background: var(--gris-100);
-  color: var(--gris-900);
-}
-
-.boton-peligro {
-  color: var(--gris-900);
-  background: var(--superficie);
-  border: 2px dashed var(--gris-700);
-}
-
-.boton-peligro:hover {
-  background: var(--gris-200);
-  color: var(--gris-900);
-}
-
-.boton-bloque {
-  display: block;
-  width: 100%;
-}
-
-.boton-pequeno {
-  padding: 0.3rem 0.6rem;
-  font-size: 0.85rem;
-}
-
-/* Tablas */
-.tabla-scroll {
-  overflow-x: auto;
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  background: var(--superficie);
-}
-
-.tabla {
-  width: 100%;
-  min-width: 640px;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.tabla caption {
-  padding: 0.75rem 1rem;
-  text-align: left;
-  font-weight: 700;
-  border-bottom: 1px solid var(--borde);
-}
-
-.tabla th,
-.tabla td {
-  padding: 0.6rem 0.75rem;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--borde);
-}
-
-.tabla th {
-  background: var(--gris-100);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.tabla tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.tabla tbody tr:hover {
-  background: var(--gris-050);
-}
-
-.tabla tfoot td {
-  font-weight: 700;
-  background: var(--gris-100);
-  border-top: 2px solid var(--gris-500);
-}
-
-.fila-alerta {
-  background: var(--gris-200);
-}
-
-.texto-derecha {
-  text-align: right;
-}
-
-.texto-centro {
-  text-align: center;
-}
-
-.texto-tenue {
-  color: var(--texto-suave);
-}
-
-.negrita {
-  font-weight: 700;
-}
-
-.mono {
-  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  font-size: 0.85rem;
-}
-
-/* Insignias y estados */
-.insignia {
-  display: inline-block;
-  padding: 0.15rem 0.5rem;
-  border: 1px solid var(--borde-fuerte);
-  border-radius: 999px;
-  background: var(--gris-100);
-  font-size: 0.75rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.insignia-oscura {
-  background: var(--gris-800);
-  border-color: var(--gris-800);
-  color: var(--gris-000);
-}
-
-.insignia-clara {
-  background: var(--superficie);
-}
-
-.insignia-borde {
-  background: var(--superficie);
-  border-style: dashed;
-}
-
-/* Avisos */
-.aviso {
-  margin: 1rem 0;
-  padding: 0.75rem 1rem;
-  background: var(--gris-050);
-  border: 1px solid var(--borde);
-  border-left: 6px solid var(--gris-500);
-  border-radius: 6px;
-  font-size: 0.9rem;
-}
-
-.aviso p {
-  margin: 0;
-}
-
-.aviso p + p {
-  margin-top: 0.4rem;
-}
-
-.aviso-titulo {
-  font-weight: 700;
-}
-
-.aviso-exito {
-  background: var(--gris-100);
-  border-left-color: var(--gris-900);
-}
-
-.aviso-error {
-  background: var(--superficie);
-  border: 2px dashed var(--gris-700);
-}
-
-.aviso-info {
-  border-left-color: var(--gris-500);
-}
-
-/* Detalle y listas */
 .linea-dato {
   display: flex;
   flex-wrap: wrap;
@@ -564,39 +348,345 @@ textarea:focus {
   text-align: right;
 }
 
-.lista-limpia {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* ---------- Barra de ocupación ---------- */
+
+.barra {
+  height: 0.6rem;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--gris-200);
+}
+
+.barra-valor {
+  height: 100%;
+  background: var(--morado-600);
+}
+
+.ancho-70 {
+  width: 70%;
+}
+
+/* ---------- Formulario ---------- */
+
+.formulario {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.9rem;
 }
 
-.timeline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  list-style: none;
-  margin: 0.75rem 0;
-  padding: 0;
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
 }
 
-.timeline li {
-  flex: 1 1 120px;
-  padding: 0.5rem;
-  border: 1px solid var(--gris-400);
-  border-radius: 6px;
-  background: var(--superficie);
-  text-align: center;
+legend {
+  padding: 0 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* ---------- Campo ---------- */
+
+.campo {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.campo-ayuda {
+  margin: 0;
+  color: var(--texto-suave);
   font-size: 0.8rem;
 }
 
-.timeline .activo {
-  background: var(--gris-800);
-  border-color: var(--gris-800);
-  color: var(--gris-000);
+.campo-error {
+  border: 2px dashed var(--morado-700);
+  background: var(--morado-050);
+}
+
+.mensaje-error {
+  margin: 0;
+  color: var(--morado-800);
+  font-size: 0.8rem;
   font-weight: 700;
 }
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--gris-400);
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--gris-900);
+  font: inherit;
+}
+
+input[readonly],
+textarea[readonly] {
+  border-style: dashed;
+  background: var(--gris-100);
+  color: var(--gris-700);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--gris-100);
+  color: var(--gris-500);
+  cursor: not-allowed;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--foco);
+  outline-offset: 1px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* ---------- Acciones ---------- */
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* ---------- Botón ---------- */
+
+.boton {
+  display: inline-block;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--morado-700);
+  border-radius: 6px;
+  background: var(--morado-700);
+  color: var(--gris-000);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  border-color: var(--morado-800);
+  background: var(--morado-800);
+  color: var(--gris-000);
+}
+
+.boton:disabled,
+.boton[aria-disabled="true"] {
+  border-color: var(--gris-400);
+  background: var(--gris-200);
+  color: var(--gris-600);
+  cursor: not-allowed;
+}
+
+.boton-secundario {
+  border-color: var(--morado-300);
+  background: var(--superficie);
+  color: var(--morado-800);
+}
+
+.boton-secundario:hover {
+  border-color: var(--morado-400);
+  background: var(--morado-050);
+  color: var(--morado-900);
+}
+
+.boton-peligro {
+  border: 2px dashed var(--gris-700);
+  background: var(--superficie);
+  color: var(--gris-900);
+}
+
+.boton-peligro:hover {
+  border-color: var(--morado-700);
+  background: var(--morado-050);
+  color: var(--morado-900);
+}
+
+.boton-bloque {
+  display: block;
+  width: 100%;
+}
+
+.boton-pequeno {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+/* ---------- Tabla ---------- */
+
+.tabla-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.tabla {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla caption {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--borde);
+  font-weight: 700;
+  text-align: left;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla th {
+  background: var(--gris-100);
+  color: var(--morado-900);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.tabla tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabla tbody tr:hover {
+  background: var(--morado-050);
+}
+
+.tabla tfoot td {
+  border-top: 2px solid var(--morado-400);
+  background: var(--morado-050);
+  font-weight: 700;
+}
+
+.fila-alerta {
+  background: var(--morado-050);
+}
+
+/* ---------- Utilidades de texto ---------- */
+
+.texto-derecha {
+  text-align: right;
+}
+
+.texto-centro {
+  text-align: center;
+}
+
+.texto-tenue {
+  color: var(--texto-suave);
+}
+
+.negrita {
+  font-weight: 700;
+}
+
+.mono {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+/* ---------- Insignia de estado ---------- */
+
+.insignia {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 999px;
+  background: var(--gris-100);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.insignia-oscura {
+  border-color: var(--morado-700);
+  background: var(--morado-700);
+  color: var(--gris-000);
+}
+
+.insignia-clara {
+  border-color: var(--borde-fuerte);
+  background: var(--superficie);
+  color: var(--gris-800);
+}
+
+.insignia-borde {
+  border-color: var(--morado-500);
+  background: var(--superficie);
+  border-style: dashed;
+  color: var(--morado-800);
+}
+
+/* ---------- Aviso ---------- */
+
+.aviso {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--borde);
+  border-left: 6px solid var(--gris-500);
+  border-radius: 6px;
+  background: var(--gris-050);
+  font-size: 0.9rem;
+}
+
+.aviso p {
+  margin: 0;
+}
+
+.aviso p + p {
+  margin-top: 0.4rem;
+}
+
+.aviso-titulo {
+  font-weight: 700;
+}
+
+.aviso-info {
+  border-left-color: var(--morado-500);
+  background: var(--morado-050);
+}
+
+.aviso-exito {
+  border-left-color: var(--morado-700);
+  background: var(--morado-050);
+}
+
+.aviso-error {
+  border: 2px dashed var(--morado-700);
+  border-left: 6px solid var(--morado-700);
+  background: var(--superficie);
+}
+
+/* ---------- Marcador de imagen ---------- */
 
 .marcador {
   display: grid;
@@ -611,24 +701,46 @@ textarea:focus {
   text-align: center;
 }
 
-.barra {
-  height: 0.6rem;
-  overflow: hidden;
-  border: 1px solid var(--borde);
-  border-radius: 999px;
-  background: var(--gris-200);
+/* ---------- Línea de tiempo de estados ---------- */
+
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
 }
 
-.barra-valor {
-  height: 100%;
-  background: var(--gris-700);
+.timeline li {
+  flex: 1 1 120px;
+  padding: 0.5rem;
+  border: 1px solid var(--gris-400);
+  border-radius: 6px;
+  background: var(--superficie);
+  font-size: 0.8rem;
+  text-align: center;
 }
 
-.ancho-70 {
-  width: 70%;
+.timeline .activo {
+  border-color: var(--morado-700);
+  background: var(--morado-700);
+  color: var(--gris-000);
+  font-weight: 700;
 }
 
-/* Responsivo */
+/* ---------- Lista limpia ---------- */
+
+.lista-limpia {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Responsivo ---------- */
+
 @media (max-width: 720px) {
   .titulo {
     font-size: 1.35rem;
